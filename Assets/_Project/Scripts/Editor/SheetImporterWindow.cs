@@ -31,6 +31,7 @@ namespace SevenDoctors.EditorTools
             "Characters", "Rooms", "Hotspots", "Dialogues", "Choices",
             "Evidence", "AskTopics", "Puzzles", "DeductionSlots", "Flags", "Endings",
             "Hints",       // 도우미 로봇이 읽어 주는 힌트
+            "Details",     // 벽지·바닥·작은 소품을 누르면 나오는 한 줄 설명
             "UIStrings",   // 화면에 박혀 있던 UI 문구. string_id / ko / en
         };
 

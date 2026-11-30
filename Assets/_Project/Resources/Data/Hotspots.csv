@@ -22,7 +22,9 @@ hs_lust_talk,room_lust,색욕,Lust,talk,dlg_lust_talk,,FALSE,0.1458,0.4074,0.140
 hs_lust_clue,room_lust,멈춘 손목시계,A stopped wristwatch,get,dlg_lust_clue,!flg_clue_watch,TRUE,0.5208,0.4259,0.0469,0.1481,prop_watch,단서 오브젝트
 hs_sloth_talk,room_sloth,나태,Sloth,talk,dlg_sloth_talk,,FALSE,0.4583,0.4074,0.1406,0.4259,chr:chr_sloth,
 hs_sloth_clue,room_sloth,벽에 걸린 캘린더,A calendar on the wall,get,dlg_sloth_clue,!flg_clue_calendar,TRUE,0.1719,0.1574,0.0885,0.1944,prop_calendar,단서 오브젝트
-hs_pride_wall,room_pride,벽 틈에서 새는 바람,A draft from a crack in the wall,look,dlg_pride_wall,,FALSE,0.7604,0.4815,0.1042,0.2778,,임시 — 지하실 비밀 통로 복선
+hs_pride_wall,room_pride,벽 틈에서 새는 바람,A draft from a crack in the wall,look,dlg_pride_wall,!flg_accused,FALSE,0.7604,0.4815,0.1042,0.2778,,임시 — 지하실 비밀 통로 복선
+hs_pride_passage,room_pride,벽 뒤 비밀 계단,The secret stairs behind the wall,look,dlg_pride_passage,flg_accused,FALSE,0.7500,0.3320,0.1250,0.4400,prop_secret_stairs,지목 뒤 — 벽 틈이 열려 지하실로 내려가는 계단
+hs_basement_stairs,room_basement,교만의 방으로 올라가는 계단,The stairs up to Pride's room,look,dlg_basement_stairs,,FALSE,0.0600,0.3320,0.1250,0.4400,prop_secret_stairs,교만의 방 벽 뒤로 이어지는 계단
 hs_dining_table,room_dining,긴 식탁,The long table,look,dlg_dining_table,,FALSE,0.2708,0.5648,0.4583,0.1759,,임시 — 데모 방
 hs_garden_sundial,room_garden,해시계,The sundial,look,dlg_garden_sundial,,FALSE,0.4479,0.5093,0.1042,0.1481,,임시 — 데모 방
 hs_garden_flowers,room_garden,화단의 꽃,The flower bed,get,dlg_garden_flowers,!flg_clue_flowers,TRUE,0.2917,0.6574,0.4167,0.1019,,배경 아래쪽 화단 (해시계 밑은 비켜 잡음) — 탐욕의 방 금고 단서. 데모 배경엔 4×4 칸이 안 그려져 있음

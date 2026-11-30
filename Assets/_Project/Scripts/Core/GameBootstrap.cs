@@ -36,6 +36,9 @@ namespace SevenDoctors.Core
         [Tooltip("켜두면 마우스를 올린 곳에 따라 커서가 돋보기·손·말풍선으로 바뀝니다. 끄면 늘 화살표 — 누를 곳을 눈으로 찾게 하고 싶을 때 끕니다.")]
         public bool ContextCursors = true;
 
+        [Tooltip("켜두면 마우스를 누른 자리에 작은 빛 파문이 퍼집니다.")]
+        public bool ClickEffects = true;
+
         // AudioManager 는 실행할 때 코드로 붙이기 때문에, 재생 전에는 인스펙터에
         // 뜨지 않습니다. 여기 있으면 껐다 켜지 않고도 미리 맞춰 둘 수 있습니다.
         [Header("소리 크기")]
@@ -153,6 +156,8 @@ namespace SevenDoctors.Core
 
             // 마우스 커서 — 올려놓은 곳이 무엇을 하는 곳인지에 따라 모양이 바뀝니다.
             managers.AddComponent<GameCursor>().ContextCursors = ContextCursors;
+            // 누른 자리에 빛 파문 — 맨 위 캔버스에 따로 그려서 어떤 창 위에서도 보입니다.
+            managers.AddComponent<ClickEffect>().Enabled = ClickEffects;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // F1 — 퍼즐 미리보기. 정식 빌드에는 클래스 자체가 없습니다.

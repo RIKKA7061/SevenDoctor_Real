@@ -23,6 +23,7 @@ namespace SevenDoctors.Data
         public readonly Dictionary<string, FlagRow>      Flags      = new();
 
         public readonly List<HotspotRow>       Hotspots       = new();
+        public readonly List<DetailRow>        Details        = new();
         public readonly List<DialogueRow>      Dialogues      = new();
         public readonly List<ChoiceRow>        Choices        = new();
         public readonly List<AskTopicRow>      AskTopics      = new();
@@ -33,6 +34,7 @@ namespace SevenDoctors.Data
         // 조회 성능용 인덱스
         readonly Dictionary<string, List<DialogueRow>> _dialogueById = new();
         readonly Dictionary<string, List<HotspotRow>>  _hotspotByRoom = new();
+        readonly Dictionary<string, List<DetailRow>>   _detailByRoom = new();
 
         public List<string> LoadWarnings { get; } = new();
 
@@ -60,6 +62,8 @@ namespace SevenDoctors.Data
             LoadTable("DeductionSlots", r => { var x = DeductionSlotRow.FromRow(r); if (Valid(x.PuzzleId, "DeductionSlots")) DeductionSlots.Add(x); });
             LoadTable("Endings",        r => { var x = EndingRow.FromRow(r);        if (Valid(x.Id, "Endings"))             Endings.Add(x); });
             LoadTable("Hints",          r => { var x = HintRow.FromRow(r);          if (Valid(x.Id, "Hints"))               Hints.Add(x); });
+            // 사소한 것 설명 — 대사 한 줄로 바꿔 Dialogues 에 같이 넣습니다 (재생·기록·세이브를 그대로 쓰려고).
+            LoadTable("Details",        r => { var x = DetailRow.FromRow(r);        if (Valid(x.Id, "Details")) { Details.Add(x); Dialogues.Add(x.ToDialogue()); } });
 
             // UI 문구는 게임 데이터가 아니라 화면에 박혀 있던 말들이라 Loc 이 직접 들고 갑니다.
             Core.Loc.ClearUiStrings();
@@ -112,6 +116,15 @@ namespace SevenDoctors.Data
                     _hotspotByRoom[h.RoomId] = list = new List<HotspotRow>();
                 list.Add(h);
             }
+
+            _detailByRoom.Clear();
+            foreach (var x in Details)
+            {
+                if (!_detailByRoom.TryGetValue(x.RoomId, out var list))
+                    _detailByRoom[x.RoomId] = list = new List<DetailRow>();
+                list.Add(x);
+            }
+            foreach (var list in _detailByRoom.Values) list.Sort((a, b) => b.Area.CompareTo(a.Area));
         }
 
         // ── 조회 ──────────────────────────────────────────────────────────────
@@ -124,6 +137,12 @@ namespace SevenDoctors.Data
         public List<HotspotRow> GetHotspots(string roomId)
         {
             return _hotspotByRoom.TryGetValue(roomId, out var list) ? list : new List<HotspotRow>();
+        }
+
+        /// <summary>그 방의 사소한 것 설명. 넓은 영역부터 — 이 순서로 깔면 작은 것이 위에 옵니다.</summary>
+        public List<DetailRow> GetDetails(string roomId)
+        {
+            return _detailByRoom.TryGetValue(roomId, out var list) ? list : new List<DetailRow>();
         }
 
         public List<ChoiceRow> GetChoices(string dialogueId, int lineNo)
@@ -257,6 +276,18 @@ namespace SevenDoctors.Data
                     if (!Flags.ContainsKey(token))
                         errors.Add($"{where} → Flags 탭에 없는 플래그 '{token}'");
                 }
+            }
+
+            foreach (var x in Details)
+            {
+                MustRoom(x.RoomId, $"Details[{x.Id}].room_id");
+                MustFlag(x.RequiredFlag, $"Details[{x.Id}].필요플래그");
+                if (!string.IsNullOrEmpty(x.SpeakerId) && !Characters.ContainsKey(x.SpeakerId))
+                    errors.Add($"Details[{x.Id}].화자 → 존재하지 않는 인물 '{x.SpeakerId}'");
+                if (x.W <= 0f || x.H <= 0f)
+                    errors.Add($"Details[{x.Id}] → x·y·w·h 좌표가 비어 있습니다");
+                if (GetDialogue(x.Id) is { Count: > 1 })
+                    errors.Add($"Details[{x.Id}] → Dialogues 탭에 같은 ID 의 대화가 있습니다");
             }
 
             foreach (var h in Hotspots)

@@ -77,6 +77,44 @@ namespace SevenDoctors.Data
         };
     }
 
+    /// <summary>
+    /// 방 안의 '사소한 것' 설명 (Details 탭). 벽지·바닥·작은 소품처럼 이야기와 상관없는 곳을 누르면
+    /// 박사가 한 줄 감상을 말합니다. 핫스팟과 달리 표시(깜빡이는 점·커서 변화)가 없고, 핫스팟 아래에 깔립니다.
+    /// 겹치면 작은 영역이 위 — 벽 전체 위에 액자, 그 위에 핫스팟.
+    /// 게임이 읽을 때 대사(Dialogues) 한 줄로 바꿔 끼우므로 대사 ID 는 detail_id 와 같습니다.
+    /// </summary>
+    [Serializable]
+    public class DetailRow
+    {
+        public string Id, RoomId, SpeakerId, RequiredFlag, Note;
+        public string TextKo, TextEn;
+        public float X, Y, W, H;
+
+        public float Area => W * H;
+
+        public static DetailRow FromRow(Dictionary<string, string> r) => new DetailRow
+        {
+            Id           = CsvParser.Str(r, "detail_id"),
+            RoomId       = CsvParser.Str(r, "room_id"),
+            X            = CsvParser.Float(r, "x"),
+            Y            = CsvParser.Float(r, "y"),
+            W            = CsvParser.Float(r, "w"),
+            H            = CsvParser.Float(r, "h"),
+            SpeakerId    = CsvParser.Str(r, "화자"),
+            TextKo       = CsvParser.Str(r, "대사"),
+            TextEn       = CsvParser.Str(r, "대사_en"),
+            RequiredFlag = CsvParser.Str(r, "필요플래그"),
+            Note         = CsvParser.Str(r, "비고"),
+        };
+
+        /// <summary>대사 재생기가 그대로 틀 수 있게 대사 한 줄로 바꿉니다. 대화 기록·세이브에도 그대로 남습니다.</summary>
+        public DialogueRow ToDialogue() => new DialogueRow
+        {
+            DialogueId = Id, LineNo = 1, SpeakerId = SpeakerId,
+            TextKo = TextKo, TextEn = TextEn, Note = "Details 탭",
+        };
+    }
+
     [Serializable]
     public class HotspotRow
     {

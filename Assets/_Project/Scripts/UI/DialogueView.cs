@@ -98,6 +98,10 @@ namespace SevenDoctors.UI
 
         void Wire()
         {
+            // 대사는 바탕체(읽기 편한 명조), 이름표는 그 굵은 체. 프리팹에서 되살려도 여기서 다시 붙입니다.
+            _bodyLabel.font = UIFactory.BodyFont;
+            if (_nameLabel != null) _nameLabel.font = UIFactory.BoldFont;
+
             _clickCatcher.onClick.RemoveAllListeners();
             _clickCatcher.onClick.AddListener(() => Clicked?.Invoke());
         }

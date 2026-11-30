@@ -140,6 +140,8 @@ dlg_end_leave,1,chr_pride,sad,"그럴 줄 알았어. 상 받으러 가야지, �
 dlg_end_leave,2,,,(초 여섯 개가 다시 놓인다. 타임머신 가동),(Six candles are set out again. The time machine starts up.),[sfx:lever][shake][ending:end_leave],,,
 dlg_pride_wall,1,chr_doctor,normal,벽지 이음매로 차가운 바람이 새어 나온다.,A cold draft seeps through a seam in the wallpaper.,,,,임시 — 비밀 통로 복선
 dlg_pride_wall,2,chr_doctor,normal,"…벽 너머, 아래쪽 어딘가로 이어진 것 같다.","...It feels like it leads somewhere below, behind the wall.",,,,
+dlg_pride_passage,1,,,벽 뒤의 좁은 계단을 따라 지하로 내려간다.,I follow the narrow stairs behind the wall down below.,[sfx:step][fade_out][room:room_basement][fade_in],,,교만의 방 → 지하실 비밀 통로
+dlg_basement_stairs,1,,,좁은 계단을 올라 교만의 방으로 돌아간다.,I climb the narrow stairs back up to Pride's room.,[sfx:step][fade_out][room:room_pride][fade_in],,,지하실 → 교만의 방 비밀 통로
 dlg_dining_table,1,chr_doctor,normal,긴 식탁. 아무도 앉지 않은 지 오래된 것 같다.,A long table. No one has sat here in a long time.,,,,임시 — 데모 방
 dlg_garden_sundial,1,chr_doctor,normal,정원 한가운데 해시계. 그림자가 한 자리에서 꼼짝도 하지 않는다.,A sundial in the middle of the garden. Its shadow hasn't moved an inch.,,,,임시 — 데모 방
 dlg_garden_flowers,1,chr_doctor,normal,4×4로 칸을 나눈 화단. 꽃은 몇 칸에만 피어 있다.,A flower bed split into a 4×4 grid. Flowers bloom in only a few squares.,[get:ev_flowers][flag:flg_clue_flowers],,,화단의 꽃 — 탐욕의 방 금고 단서

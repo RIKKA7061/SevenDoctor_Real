@@ -10,6 +10,7 @@ room_arrogance,오만의 방,Arrogance's Room,bg_guest,flg_ch1_start,bgm_mansion
 room_lust,색욕의 방,Lust's Room,bg_bath,flg_ch1_start,bgm_mansion,5,3,1,,배경 임시
 room_pride,교만의 방,Pride's Room,bg_secret,flg_ch1_start,bgm_mansion,5,5,1,,배경 임시. 벽 뒤로 지하실 비밀 통로
 room_dining,식당,Dining Room,bg_dining,flg_ch1_start,bgm_mansion,1,6,1,,배경 데모
+room_kitchen,주방,Kitchen,bg_kitchen,flg_ch1_start,bgm_mansion,1,7,1,,배경 데모. 식당 옆
 room_garden,정원,Garden,bg_garden,flg_ch1_start,bgm_mansion,3,2,2,,배경 데모
 room_f2,2층 복도,2F Corridor,bg_corridor_2,flg_ch1_start,bgm_mansion,2,4,1,,배경 데모
 room_f3,3층 복도,3F Corridor,bg_corridor_3,flg_ch1_start,bgm_mansion,3,4,1,,배경 데모

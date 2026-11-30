@@ -122,6 +122,10 @@ namespace SevenDoctors.Room
             var layer = Game.UI.HotspotLayer;
             UIFactory.Clear(layer);
 
+            // 사소한 것 설명을 먼저 깝니다 — 나중에 만든 핫스팟이 위에 와서 클릭을 먼저 받습니다.
+            foreach (var d in Game.Db.GetDetails(CurrentRoomId))
+                if (Game.Flags.Check(d.RequiredFlag)) CreateDetailArea(d);
+
             var visible = new List<HotspotRow>();
             foreach (var h in Game.Db.GetHotspots(CurrentRoomId))
             {
@@ -140,6 +144,30 @@ namespace SevenDoctors.Room
                 var captured = h;
                 button.onClick.AddListener(() => OnHotspotClicked(captured));
             }
+        }
+
+        /// <summary>
+        /// 벽지·바닥·작은 소품 같은 '사소한 것' 의 클릭 영역 (Details 탭). 투명하고, 커서도 바뀌지 않습니다 —
+        /// 바뀌면 화면을 훑기만 해도 다 보여서, 진짜 단서(핫스팟)가 묻힙니다. 누르면 박사가 한 줄 말합니다.
+        /// 도우미 로봇의 '막혔나' 판단(Interacted)에는 넣지 않습니다 — 이야기를 진행시키는 클릭이 아니니까요.
+        /// </summary>
+        void CreateDetailArea(DetailRow d)
+        {
+            var area = UIFactory.Box($"DT_{d.Id}", Game.UI.HotspotLayer, new Color(1f, 1f, 1f, 0f));
+            area.raycastTarget = true;
+            var rt = area.rectTransform;
+            rt.anchorMin = new Vector2(d.X, 1f - (d.Y + d.H));
+            rt.anchorMax = new Vector2(d.X + d.W, 1f - d.Y);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+
+            var button = area.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            string id = d.Id;
+            button.onClick.AddListener(() =>
+            {
+                if (!Game.CanInteract) return;
+                Game.Dialogue.Play(id, RebuildHotspots);
+            });
         }
 
         Button CreateHotspotButton(HotspotRow h, ref int autoIndex, int autoTotal)

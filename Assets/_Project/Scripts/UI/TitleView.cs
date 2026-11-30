@@ -53,6 +53,7 @@ namespace SevenDoctors.UI
             bg.raycastTarget = true;   // 뒤쪽이 눌리지 않게
 
             v._title = UIFactory.Label("Title", v.Root, "", 92, TextAnchor.MiddleCenter, UIFactory.Accent);
+            v._title.font = UIFactory.TitleFont;
             UIFactory.Anchor(v._title.rectTransform, new Vector2(0, 1), new Vector2(1, 1),
                              new Vector2(0, -320), new Vector2(0, -180));
 

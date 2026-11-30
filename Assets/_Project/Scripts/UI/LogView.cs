@@ -212,6 +212,7 @@ namespace SevenDoctors.UI
         Text Row(string text, int size, TextAnchor anchor, Color color)
         {
             var label = UIFactory.Label($"Row{_built}", _content, text, size, anchor, color);
+            label.font = UIFactory.BodyFont;   // 지난 대사도 대사창과 같은 바탕체로
             label.lineSpacing = 1.25f;
             label.gameObject.AddComponent<LayoutElement>();
             return label;

@@ -209,6 +209,32 @@ def vault():
     return img
 
 
+# ── 비밀 계단 (교만의 방 벽 ↔ 지하실) — 지목 뒤에 열리는 통로 ────────────────
+# 벽에 난 아치형 입구 안으로 어두운 계단이 내려갑니다. 지하실 쪽 '올라가는 계단' 도 이 그림을 씁니다.
+
+def secret_stairs():
+    img = ge.canvas()
+    d = ImageDraw.Draw(img)
+    frame, frame_sh = (92, 80, 74), (64, 54, 50)
+    rrect(d, (250, 170, 774, 940), 30, frame)                          # 벽 틈 테두리
+    poly(d, [(250, 940), (250, 430), (300, 330), (400, 240), (512, 210), (624, 240),
+             (724, 330), (774, 430), (774, 940)], frame_sh, w=0)
+    poly(d, [(300, 940), (300, 450), (340, 370), (420, 300), (512, 274), (604, 300),
+             (684, 370), (724, 450), (724, 940)], (18, 16, 20))          # 입구 안쪽 어둠
+    steps = 7
+    for i in range(steps):                                             # 아래로 갈수록 넓어지는 계단
+        t = i / (steps - 1)
+        y = 560 + i * 54
+        half = 110 + t * 100
+        shade = int(34 + t * 40)
+        poly(d, [(512 - half, y), (512 + half, y), (512 + half + 12, y + 30), (512 - half - 12, y + 30)],
+             (shade, shade - 4, shade - 2), w=4)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))                   # 아래에서 올라오는 촛불 빛
+    ImageDraw.Draw(glow).ellipse([c(v) for v in (380, 470, 644, 640)], fill=(255, 196, 120, 70))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(c(40))))
+    return img
+
+
 # ── 클릭 영역 표시 점 ────────────────────────────────────────────────────────
 
 def marker():
@@ -236,5 +262,6 @@ if __name__ == "__main__":
     save(records(), "prop_records")
     save(exit_arrow(), "prop_exit", max_side=256)
     save(vault(), "prop_vault")
+    save(secret_stairs(), "prop_secret_stairs")
     marker()
     token()

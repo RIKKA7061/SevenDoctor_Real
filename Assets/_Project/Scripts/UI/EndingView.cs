@@ -52,6 +52,7 @@ namespace SevenDoctors.UI
                              new Vector2(0f, 90f), new Vector2(0f, 140f));
 
             var name = UIFactory.Label("Title", root, title, 56, TextAnchor.MiddleCenter, UIFactory.Accent);
+            name.font = UIFactory.TitleFont;
             UIFactory.Anchor(name.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f),
                              new Vector2(0f, -40f), new Vector2(0f, 80f));
 

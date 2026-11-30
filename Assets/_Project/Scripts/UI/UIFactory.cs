@@ -25,7 +25,27 @@ namespace SevenDoctors.UI
         public static readonly Color Hotspot    = new Color(1f, 1f, 1f, 0.10f);
         public static readonly Color Scrim      = new Color(0f, 0f, 0f, 0.78f);
 
-        static Font _font;
+        // ── 글씨체 ────────────────────────────────────────────────────────────
+        //
+        //   Font      UI·버튼·노트·지도·토스트   고운돋움   (Resources/Fonts/GowunDodum-Regular)
+        //   BodyFont  대사 본문·대화 기록        고운바탕   (Resources/Fonts/GowunBatang-Regular)
+        //   BoldFont  대사창 이름표              고운바탕 Bold
+        //   TitleFont 시작 화면 제목·엔딩 카드   송명       (Resources/Fonts/SongMyung-Regular)
+        //
+        // 전부 OFL(구글 폰트)이라 게임에 넣어 배포할 수 있습니다. 라이선스 원문은 같은 폴더의 OFL_*.txt.
+        // 파일이 없으면 예전처럼 OS 폰트(맑은 고딕)로 돌아갑니다 — 맑은 고딕은 배포 불가라 빌드엔 쓰지 마세요.
+        // 다른 폰트로 바꾸려면 같은 이름의 파일로 덮어쓰거나 아래 경로만 고치면 됩니다.
+
+        const string UiFontPath = "Fonts/GowunDodum-Regular";
+        const string BodyFontPath = "Fonts/GowunBatang-Regular";
+        const string BoldFontPath = "Fonts/GowunBatang-Bold";
+        const string TitleFontPath = "Fonts/SongMyung-Regular";
+
+        static Font _font, _bodyFont, _boldFont, _titleFont;
+
+        public static Font BodyFont  => _bodyFont  != null ? _bodyFont  : (_bodyFont  = Resources.Load<Font>(BodyFontPath)  ?? Font);
+        public static Font BoldFont  => _boldFont  != null ? _boldFont  : (_boldFont  = Resources.Load<Font>(BoldFontPath)  ?? BodyFont);
+        public static Font TitleFont => _titleFont != null ? _titleFont : (_titleFont = Resources.Load<Font>(TitleFontPath) ?? Font);
 
         public static Font Font
         {
@@ -33,7 +53,10 @@ namespace SevenDoctors.UI
             {
                 if (_font != null) return _font;
 
-                // 한글이 나오는 OS 폰트를 우선 시도합니다.
+                _font = Resources.Load<Font>(UiFontPath);
+                if (_font != null) return _font;
+
+                // 폰트 파일이 없으면 한글이 나오는 OS 폰트를 시도합니다.
                 try
                 {
                     _font = UnityEngine.Font.CreateDynamicFontFromOSFont(

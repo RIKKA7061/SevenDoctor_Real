@@ -59,6 +59,46 @@ def bg_dining():
     return vignette(grain(img), 0.74)
 
 
+def bg_kitchen():
+    img = room_base((36, 34, 32), (24, 22, 24), (40, 36, 32))
+    # 벽 타일
+    for y in range(240, 620, 48):
+        line(img, [(0, y), (W, y)], 2, (52, 48, 44))
+    for x in range(0, W + 1, 64):
+        line(img, [(x, 240), (x, 620)], 2, (52, 48, 44))
+    # 선반과 그릇
+    rect(img, (180, 200, 900, 222), (82, 60, 44))
+    for k, x in enumerate(range(230, 880, 110)):
+        ellipse(img, (x - 40, 150, x + 40, 202), (200 - k * 6, 196, 186))
+    # 걸린 냄비·국자
+    rect(img, (1040, 160, 1700, 172), (90, 90, 96))
+    for k, x in enumerate((1110, 1260, 1420, 1580)):
+        line(img, [(x, 172), (x, 210)], 3, (90, 90, 96))
+        if k % 2 == 0:
+            rrect(img, (x - 55, 210, x + 55, 300), 16, (120, 82, 60))
+        else:
+            ellipse(img, (x - 34, 210, x + 34, 278), (150, 150, 158))
+            line(img, [(x, 278), (x, 340)], 6, (150, 150, 158))
+    # 화덕(오븐) — 안쪽 불빛
+    rrect(img, (760, 360, 1160, 760), 18, (58, 52, 50))
+    rrect(img, (820, 520, 1100, 720), 14, (24, 18, 18))
+    img = glow(img, 960, 640, 160, AMBER, 0.5)
+    rrect(img, (840, 600, 1080, 700), 10, (120, 60, 30))
+    # 조리대와 싱크
+    poly(img, [(0, 600), (740, 600), (740, 640), (0, 640)], (110, 96, 84))
+    rect(img, (0, 640, 740, 900), (70, 54, 44))
+    rrect(img, (220, 604, 480, 630), 8, (150, 156, 162))
+    poly(img, [(1180, 600), (W, 600), (W, 640), (1180, 640)], (110, 96, 84))
+    rect(img, (1180, 640, W, 900), (70, 54, 44))
+    # 도마 위 칼과 빵
+    rrect(img, (1300, 572, 1520, 604), 8, (150, 112, 70))
+    ellipse(img, (1340, 540, 1450, 590), (196, 150, 96))
+    line(img, [(1470, 590), (1560, 560)], 6, (190, 194, 200))
+    # 향신료 상자
+    rect(img, (560, 560, 640, 600), (180, 120, 140))
+    return vignette(grain(img), 0.74)
+
+
 def bg_garden():
     img = canvas(W, H, INK0 + (255,))
     vgrad(img, (0, 0, W, 560), (18, 22, 40), (34, 40, 60))            # 유리 천장 너머 밤하늘
@@ -144,6 +184,7 @@ def bg_basement():
 if __name__ == "__main__":
     save(bg_dining(), "bg_dining")
     save(bg_garden(), "bg_garden")
+    save(bg_kitchen(), "bg_kitchen")
     for f in (2, 3, 4, 5):
         save(bg_corridor(f), f"bg_corridor_{f}")
     save(bg_basement(), "bg_basement")

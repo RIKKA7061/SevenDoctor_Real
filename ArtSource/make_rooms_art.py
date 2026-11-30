@@ -19,6 +19,7 @@ SIZE = (1920, 1080)
 ROOMS = {
     "greed_room.webp": "bg_storage",      # 탐욕의 방
     "arrogance_room.webp": "bg_guest",    # 오만의 방
+    "basement_room.webp": "bg_basement",  # 지하실
 }
 
 

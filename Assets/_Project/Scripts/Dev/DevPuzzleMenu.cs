@@ -26,6 +26,9 @@ namespace SevenDoctors.Dev
     /// 포트레이트 연출을 확인하려고 그 방까지 걸어가지 않아도 됩니다. 진행 중인
     /// 대화가 있으면 끊고 틀기 때문에 프롤로그 도중에도 바로 볼 수 있습니다.
     ///
+    /// 목록 맨 위 '[이동] 지하실로' 만은 예외로 진행 상황을 바꿉니다 — 지목까지 끝난 상태(JumpFlags)로
+    /// 만들고 지하실에 들어갑니다. 교만의 방 ↔ 지하실 비밀 계단과 엔딩 장소를 바로 확인하려는 것입니다.
+    ///
     /// 창을 열지 않고 쓰는 방 바로 가기 키도 여기 있습니다 (HandleRoomKeys):
     /// 숫자 1~9 는 Rooms 시트 순서대로, PageUp/PageDown 은 이전·다음 방.
     ///
@@ -43,6 +46,13 @@ namespace SevenDoctors.Dev
             ("dlg_part4", "파트 4 — 지목 → 파트 5"),
             ("dlg_part5", "파트 5 — 진실 → 엔딩 선택 (엔딩 후 처음부터)"),
         };
+
+        /// <summary>'지하실로' 가 켜는 플래그 — 프롤로그부터 교만 지목까지 끝난 상태.</summary>
+        static readonly string[] JumpFlags =
+        {
+            "flg_prologue_end", "flg_met_sloth", "flg_ch1_start", "flg_part3_done", "flg_accused",
+        };
+        const string BasementRoomId = "room_basement";
 
         RectTransform _root;
         Coroutine _running;
@@ -141,6 +151,14 @@ namespace SevenDoctors.Dev
                              new Vector2(40, 88), new Vector2(-40, -162));
             UIFactory.VLayout(list, 10, new RectOffset(0, 0, 0, 0), TextAnchor.UpperCenter);
 
+            if (Game.Db.Rooms.ContainsKey(BasementRoomId))
+            {
+                var jump = UIFactory.Btn("Jump_Basement", list, "[이동] 지하실로 — 지목 직후 상태로 (플래그가 바뀝니다)", 26,
+                                         new Color(0.20f, 0.10f, 0.10f), UIFactory.Accent);
+                UIFactory.Height(jump.gameObject, 60);
+                jump.onClick.AddListener(JumpToBasement);
+            }
+
             foreach (var preview in DialoguePreviews)
                 if (Game.Db.GetDialogue(preview.Id) != null)
                     AddDialogueRow(list, preview.Id, preview.Label);
@@ -159,7 +177,7 @@ namespace SevenDoctors.Dev
         {
             var btn = UIFactory.Btn($"Dlg_{dialogueId}", list, $"[대화] {label}", 26,
                                     new Color(0.11f, 0.14f, 0.20f), UIFactory.Ink);
-            UIFactory.Height(btn.gameObject, 72);
+            UIFactory.Height(btn.gameObject, 60);
             btn.onClick.AddListener(() => LaunchDialogue(dialogueId));
         }
 
@@ -176,7 +194,7 @@ namespace SevenDoctors.Dev
             var btn = UIFactory.Btn($"Pzl_{puzzle.Id}", list, caption, 26,
                                     new Color(0.16f, 0.15f, 0.11f),
                                     implemented ? UIFactory.Ink : UIFactory.InkDim);
-            UIFactory.Height(btn.gameObject, 72);
+            UIFactory.Height(btn.gameObject, 60);
 
             string id = puzzle.Id;
             btn.onClick.AddListener(() => Launch(id));
@@ -210,6 +228,26 @@ namespace SevenDoctors.Dev
             if (IsRunningPuzzle) return;
             Close();
             _running = StartCoroutine(PreviewRoutine(puzzleId));
+        }
+
+        /// <summary>
+        /// 지목까지 끝난 상태로 만들고 지하실로 갑니다. 미리보기와 달리 되돌리지 않습니다 —
+        /// 거기서 교만의 방으로 올라가 보거나 지도로 돌아다니며 이어서 확인할 수 있게.
+        /// </summary>
+        void JumpToBasement()
+        {
+            if (IsRunningPuzzle) return;
+            Close();
+
+            if (Game.Dialogue != null && Game.Dialogue.IsPlaying) Game.Dialogue.Stop();
+            if (Game.UI.Notebook != null && Game.UI.Notebook.IsVisible) Game.UI.Notebook.Hide();
+            Game.UI.Map?.Hide();
+
+            foreach (var flag in JumpFlags)
+                if (Game.Db.Flags.ContainsKey(flag)) Game.Flags.Set(flag, true);
+
+            Game.Room.Enter(BasementRoomId);
+            Game.UI.Toast("개발자 이동: 지하실 (지목 직후 상태 — 교만의 방 비밀 계단 열림)");
         }
 
         void LaunchDialogue(string dialogueId)
