@@ -134,6 +134,21 @@ namespace SevenDoctors.Data
             return _dialogueById.TryGetValue(dialogueId, out var list) ? list : null;
         }
 
+        /// <summary>
+        /// 시트에 없는 대화를 코드에서 끼워 넣습니다. F1 의 인물별 테스트 대화(DevPuzzleMenu)가 씁니다.
+        /// 같은 id 가 있으면 덮어씁니다. Dialogues 목록에는 넣지 않아서 무결성 검사·세이브와 상관없습니다.
+        /// </summary>
+        public void SetRuntimeDialogue(string dialogueId, List<DialogueRow> lines)
+        {
+            if (string.IsNullOrEmpty(dialogueId) || lines == null) return;
+            for (int i = 0; i < lines.Count; i++)
+            {
+                lines[i].DialogueId = dialogueId;
+                lines[i].LineNo = i + 1;
+            }
+            _dialogueById[dialogueId] = lines;
+        }
+
         public List<HotspotRow> GetHotspots(string roomId)
         {
             return _hotspotByRoom.TryGetValue(roomId, out var list) ? list : new List<HotspotRow>();
@@ -187,6 +202,13 @@ namespace SevenDoctors.Data
         {
             if (string.IsNullOrEmpty(characterId)) return string.Empty;
             return Characters.TryGetValue(characterId, out var c) ? c.DisplayName : characterId;
+        }
+
+        /// <summary>인물의 대사색. 지문(화자 없음)이거나 색을 안 적었으면 null.</summary>
+        public UnityEngine.Color? CharacterColor(string characterId)
+        {
+            if (string.IsNullOrEmpty(characterId)) return null;
+            return Characters.TryGetValue(characterId, out var c) ? c.TextColor : null;
         }
 
         // ── 무결성 검사 ───────────────────────────────────────────────────────

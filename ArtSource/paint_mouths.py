@@ -30,13 +30,14 @@ INSIDE = (122, 52, 58)     # 입 안
 TONGUE = (212, 126, 124)
 
 MOUTHS = {
-    # 슬픔 — 물결 모양 입. 오른쪽 그림은 머리만 목(x=297.4) 기준으로 뒤집은 것이라
-    # 좌표도 그 축으로 뒤집었습니다 (x' = 594.9 - x).
-    "sorrow":            dict(box=(267, 364, 335, 392)),
-    "sorrow_side_left":  dict(box=(244, 365, 310, 392)),
-    "sorrow_side_right": dict(box=(285, 365, 351, 392)),
-    "sorrow_back_left":  dict(box=(179, 347, 226, 368)),
-    "sorrow_back_right": dict(box=(369, 347, 416, 368)),
+    # 슬픔 · 나태 — 스티커 시트(make_sheet_portraits.py)에서 자른 그림. 입이 작은 점이라
+    # 타원도 작게 잡았습니다. 오른쪽 그림은 캔버스 통째로 뒤집은 것이라 x' = 700 - x 입니다.
+    "sorrow":            dict(box=(346, 338, 370, 352)),
+    "sorrow_side_left":  dict(box=(247, 326, 263, 337)),
+    "sorrow_side_right": dict(box=(437, 326, 453, 337)),
+    "sloth":             dict(box=(344, 390, 364, 404)),
+    "sloth_side_left":   dict(box=(237, 406, 253, 418)),
+    "sloth_side_right":  dict(box=(447, 406, 463, 418)),
 
     # 박사 — 턴어라운드 시트(cut_turnaround.py)에서 자른 그림. 옆모습은 입이 얼굴 가장자리에
     # 있어서 타원을 조금 안쪽으로 잡았습니다. 뒷모습은 입이 안 보이므로 없습니다.

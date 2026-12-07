@@ -26,6 +26,10 @@ namespace SevenDoctors.Dev
     /// 포트레이트 연출을 확인하려고 그 방까지 걸어가지 않아도 됩니다. 진행 중인
     /// 대화가 있으면 끊고 틀기 때문에 프롤로그 도중에도 바로 볼 수 있습니다.
     ///
+    /// 그 아래 '[인물]' 칸은 인물마다 짧은 테스트 대화를 틉니다 (TestDialogue). 시트에 없는 대화를 코드로
+    /// 만들어 끼워 넣는 것이라 대본에는 흔적이 없습니다. 초상화(정면·옆·뒤·입), 두 사람 대화의 좌우·회색,
+    /// 이름표 색을 한 번에 확인하려는 것입니다. '전원 차례로' 는 세 사람 이상이 번갈아 말할 때 자리 넘김을 봅니다.
+    ///
     /// 목록 맨 위 '[이동] 지하실로' 만은 예외로 진행 상황을 바꿉니다 — 지목까지 끝난 상태(JumpFlags)로
     /// 만들고 지하실에 들어갑니다. 교만의 방 ↔ 지하실 비밀 계단과 엔딩 장소를 바로 확인하려는 것입니다.
     ///
@@ -53,6 +57,10 @@ namespace SevenDoctors.Dev
             "flg_prologue_end", "flg_met_sloth", "flg_ch1_start", "flg_part3_done", "flg_accused",
         };
         const string BasementRoomId = "room_basement";
+
+        const string DoctorId = "chr_doctor";
+        const string TestDialoguePrefix = "dev_talk_";
+        const string RollCallId = "dev_talk_all";
 
         RectTransform _root;
         Coroutine _running;
@@ -132,7 +140,7 @@ namespace SevenDoctors.Dev
 
             var panel = UIFactory.Box("Panel", _root, UIFactory.PanelSolid);
             UIFactory.Anchor(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                             new Vector2(-560, -420), new Vector2(560, 420));
+                             new Vector2(-560, -500), new Vector2(560, 500));
 
             var title = UIFactory.Label("Title", panel.transform, "개발자 — 대화 · 퍼즐 미리보기", 34,
                                         TextAnchor.UpperLeft, UIFactory.Accent);
@@ -155,9 +163,11 @@ namespace SevenDoctors.Dev
             {
                 var jump = UIFactory.Btn("Jump_Basement", list, "[이동] 지하실로 — 지목 직후 상태로 (플래그가 바뀝니다)", 26,
                                          new Color(0.20f, 0.10f, 0.10f), UIFactory.Accent);
-                UIFactory.Height(jump.gameObject, 60);
+                UIFactory.Height(jump.gameObject, 52);
                 jump.onClick.AddListener(JumpToBasement);
             }
+
+            AddCharacterGrid(list);
 
             foreach (var preview in DialoguePreviews)
                 if (Game.Db.GetDialogue(preview.Id) != null)
@@ -177,8 +187,100 @@ namespace SevenDoctors.Dev
         {
             var btn = UIFactory.Btn($"Dlg_{dialogueId}", list, $"[대화] {label}", 26,
                                     new Color(0.11f, 0.14f, 0.20f), UIFactory.Ink);
-            UIFactory.Height(btn.gameObject, 60);
+            UIFactory.Height(btn.gameObject, 52);
             btn.onClick.AddListener(() => LaunchDialogue(dialogueId));
+        }
+
+        // ── 인물별 테스트 대화 ────────────────────────────────────────────────
+
+        /// <summary>인물마다 버튼 하나, 맨 끝에 '전원 차례로'. 버튼 바탕은 그 인물의 대사색입니다.</summary>
+        void AddCharacterGrid(RectTransform list)
+        {
+            var label = UIFactory.Label("TalkHeader", list, "[인물] 테스트 대화 — 초상화 · 좌우 회색 · 이름표 색", 22,
+                                        TextAnchor.MiddleLeft, UIFactory.InkDim);
+            UIFactory.Height(label.gameObject, 30);
+
+            var grid = UIFactory.Rect("TalkGrid", list);
+            UIFactory.Grid(grid, new Vector2(196, 46), new Vector2(10, 10), 5);
+            int count = Game.Db.Characters.Count + 1;
+            UIFactory.Height(grid.gameObject, Mathf.Ceil(count / 5f) * 56f - 10f);
+
+            foreach (var kv in Game.Db.Characters)
+            {
+                var c = kv.Value;
+                var bg = c.TextColor ?? UIFactory.Accent;
+                var btn = UIFactory.Btn($"Talk_{c.Id}", grid, c.DisplayName, 24, bg, new Color(0.06f, 0.07f, 0.10f));
+                string id = c.Id;
+                btn.onClick.AddListener(() => LaunchTalk(id));
+            }
+
+            var all = UIFactory.Btn("Talk_All", grid, "전원 차례로", 24, new Color(0.11f, 0.14f, 0.20f), UIFactory.Ink);
+            all.onClick.AddListener(() => LaunchTalk(null));
+        }
+
+        /// <summary>테스트 대화를 만들어 끼워 넣고 틉니다. characterId 가 null 이면 전원 차례로.</summary>
+        void LaunchTalk(string characterId)
+        {
+            string id = characterId == null ? RollCallId : TestDialoguePrefix + characterId;
+            Game.Db.SetRuntimeDialogue(id, characterId == null ? RollCall() : TestDialogue(characterId));
+            LaunchDialogue(id);
+        }
+
+        static DialogueRow Line(string speaker, string face, string text, string tags = "") =>
+            new DialogueRow { SpeakerId = speaker ?? "", Face = face ?? "", TextKo = text, TextEn = text, Tags = tags };
+
+        /// <summary>
+        /// 한 인물과 박사의 짧은 대화. 혼자 말하기 → 박사가 끼어들어 두 사람(좌우·회색) → 옆·뒤 모습 →
+        /// 지문(둘 다 회색) → 정면으로 돌아와 끝. 박사를 고르면 혼자 말하는 경우만 봅니다.
+        /// </summary>
+        static List<DialogueRow> TestDialogue(string id)
+        {
+            string name = Game.Db.CharacterName(id);
+            string face = Game.Db.Characters.TryGetValue(id, out var c) ? c.DefaultFace : "normal";
+            string Pose(string pose) => $"[portrait:{id}:{face}:{pose}]";
+
+            var lines = new List<DialogueRow>
+            {
+                Line(null, null, $"(테스트 대화 — {name}. 클릭으로 넘기세요)"),
+                Line(id, face, $"나는 {name}. 혼자 말할 때는 오른쪽 기본 자리에 서. 이름표 색도 봐 줘."),
+                Line(id, face, "말하는 동안 입이 움직여야 해. 길게 말하면 더 잘 보이지 — 아아아, 오오오, 하나 둘 셋."),
+            };
+
+            if (id == DoctorId)
+            {
+                lines.Add(Line(id, face, "오른쪽을 봐.", Pose("side_right")));
+                lines.Add(Line(id, face, "왼쪽을 봐.", Pose("side_left")));
+                lines.Add(Line(id, face, "뒤로 돌았어. 뒷모습은 입이 안 움직여.", Pose("back")));
+                lines.Add(Line(id, face, "다시 정면. 끝.", Pose("front")));
+                return lines;
+            }
+
+            lines.Add(Line(DoctorId, "normal", "박사가 끼어들면 둘이 좌우로 갈라 서. 지금은 내가 말하니까 저쪽이 회색이야."));
+            lines.Add(Line(id, face, "이제 내가 말하니 박사가 회색이 되고, 나는 제 색으로 돌아와."));
+            lines.Add(Line(id, face, "옆모습 (화면 왼쪽을 봄).", Pose("side_left")));
+            lines.Add(Line(id, face, "옆모습 (화면 오른쪽을 봄).", Pose("side_right")));
+            lines.Add(Line(id, face, "뒷모습.", Pose("back")));
+            lines.Add(Line(null, null, "(지문 줄 — 두 사람 모두 회색으로 남아야 합니다)"));
+            lines.Add(Line(DoctorId, "normal", "돌아봐.", ""));
+            lines.Add(Line(id, face, "정면. 테스트 끝.", Pose("front")));
+            return lines;
+        }
+
+        /// <summary>박사와 나머지 전원이 한 마디씩. 세 번째 사람부터는 듣던 쪽 자리를 넘겨받습니다.</summary>
+        static List<DialogueRow> RollCall()
+        {
+            var lines = new List<DialogueRow>
+            {
+                Line(null, null, "(테스트 대화 — 전원 차례로. 세 번째 사람부터 듣던 쪽 자리를 넘겨받습니다)"),
+                Line(DoctorId, "normal", "한 사람씩 이름을 대 봐."),
+            };
+            foreach (var kv in Game.Db.Characters)
+            {
+                if (kv.Key == DoctorId) continue;
+                lines.Add(Line(kv.Key, kv.Value.DefaultFace, $"{kv.Value.DisplayName}."));
+            }
+            lines.Add(Line(DoctorId, "normal", "다 모였네. 끝."));
+            return lines;
         }
 
         void AddRow(RectTransform list, PuzzleRow puzzle)
@@ -194,7 +296,7 @@ namespace SevenDoctors.Dev
             var btn = UIFactory.Btn($"Pzl_{puzzle.Id}", list, caption, 26,
                                     new Color(0.16f, 0.15f, 0.11f),
                                     implemented ? UIFactory.Ink : UIFactory.InkDim);
-            UIFactory.Height(btn.gameObject, 60);
+            UIFactory.Height(btn.gameObject, 52);
 
             string id = puzzle.Id;
             btn.onClick.AddListener(() => Launch(id));

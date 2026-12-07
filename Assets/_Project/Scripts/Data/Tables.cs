@@ -21,7 +21,15 @@ namespace SevenDoctors.Data
         public string Id, Emotion, HomeRoom, DefaultFace, PortraitKey, Note;
         public string DisplayNameKo, DisplayNameEn;
 
+        /// <summary>대사색 칸 (#RRGGBB). 대화창 이름표 바탕과 대화 기록의 이름에 씁니다. 비우면 기본 금색.</summary>
+        public string TextColorHex;
+
         public string DisplayName => Loc.Pick(DisplayNameKo, DisplayNameEn);
+
+        /// <summary>대사색을 읽은 값. 비었거나 잘못 적었으면 null.</summary>
+        public UnityEngine.Color? TextColor =>
+            !string.IsNullOrEmpty(TextColorHex) && UnityEngine.ColorUtility.TryParseHtmlString(TextColorHex, out var c)
+                ? c : (UnityEngine.Color?)null;
 
         public static CharacterRow FromRow(Dictionary<string, string> r) => new CharacterRow
         {
@@ -32,6 +40,7 @@ namespace SevenDoctors.Data
             HomeRoom    = CsvParser.Str(r, "상주방"),
             DefaultFace = CsvParser.Str(r, "기본표정", "normal"),
             PortraitKey = CsvParser.Str(r, "포트레이트키"),
+            TextColorHex = CsvParser.Str(r, "대사색"),
             Note        = CsvParser.Str(r, "비고"),
         };
     }

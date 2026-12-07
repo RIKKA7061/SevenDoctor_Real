@@ -26,7 +26,9 @@ SOURCE_HAIR = (30, 120, 220)
 STANDINS = {
     # 박사는 진짜 그림이 들어왔습니다 (cut_turnaround.py, sheets/doctor_turnaround.webp).
     # 여기 다시 넣으면 그 그림을 슬픔 색 바꾼 임시 그림으로 덮어씁니다.
-    "sloth":  dict(hair=(100, 0.30, 0.82), coat=(90, 0.20, 0.82)),
+    # 나태도 진짜 그림이 들어왔습니다 (make_sheet_portraits.py).
+    # 주의: 슬픔 그림도 새 시트로 바뀌어서, 이걸 다시 돌리면 교만이 새 슬픔 기준으로 바뀝니다.
+    #       coat_like 는 옛 슬픔의 크림색 외투에 맞춘 것이라 색이 어긋날 수 있습니다.
     "pride":  dict(hair=(275, 0.35, 0.42), coat=(270, 0.22, 0.52)),
 }
 

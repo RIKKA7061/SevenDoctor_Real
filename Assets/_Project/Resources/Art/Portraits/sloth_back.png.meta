@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 111493a9630ff05409d54dc2404f0824
+guid: 56840e3b995cc344190fe75db63c9002
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5091336528572431041
-    second: sloth_back_right_mouth_0
+      213: -6928508432035641728
+    second: sloth_back_0
+  - first:
+      213: 1754274232743898597
+    second: sloth_back_1
+  - first:
+      213: 7439699694621259810
+    second: sloth_back_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +119,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sloth_back_right_mouth_0
+      name: sloth_back_0
       rect:
         serializedVersion: 2
-        x: 365
-        y: 828
-        width: 55
-        height: 29
+        x: 28
+        y: 739
+        width: 6
+        height: 17
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +134,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1cab781099f08a640800000000000000
-      internalID: 5091336528572431041
+      spriteID: 08687353a4ef8df90800000000000000
+      internalID: -6928508432035641728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sloth_back_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 19
+        width: 649
+        height: 1142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed2251ce1f685810800000000000000
+      internalID: 1754274232743898597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sloth_back_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 602
+        width: 10
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2287b7d747f1f3760800000000000000
+      internalID: 7439699694621259810
       vertices: []
       indices: 
       edges: []

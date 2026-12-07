@@ -108,7 +108,9 @@ namespace SevenDoctors.UI
 
         // ── 동작 ──────────────────────────────────────────────────────────────
 
-        public void Show(string speakerName, string body, bool showArrow)
+        /// <param name="speakerColor">인물의 대사색 (Characters 시트). 이름표 바탕에만 씁니다.
+        /// 본문은 늘 흰색. null 이면 이름표도 예전 금색.</param>
+        public void Show(string speakerName, string body, bool showArrow, Color? speakerColor = null)
         {
             Root.gameObject.SetActive(true);
             Root.SetAsLastSibling(); // 퍼즐 패널 위에서도 클릭이 먹도록
@@ -116,6 +118,8 @@ namespace SevenDoctors.UI
             bool hasSpeaker = !string.IsNullOrEmpty(speakerName);
             _nameBox.gameObject.SetActive(hasSpeaker);
             if (hasSpeaker) _nameLabel.text = speakerName;
+
+            _nameBox.color = hasSpeaker && speakerColor.HasValue ? speakerColor.Value : UIFactory.Accent;
 
             _bodyLabel.text = body;
             _nextArrow.gameObject.SetActive(showArrow);

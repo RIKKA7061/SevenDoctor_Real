@@ -109,9 +109,7 @@ namespace SevenDoctors.Dialogue
             Game.UI.Choices.Hide();
             if (Game.UI.Portrait != null)
             {
-                Game.UI.Portrait.SetSpeaking(false);
-                Game.UI.Portrait.SetPose(UI.PortraitView.PoseFront);
-                Game.UI.Portrait.Hide();
+                Game.UI.Portrait.Clear();
             }
 
             IsPlaying = false;
@@ -129,8 +127,7 @@ namespace SevenDoctors.Dialogue
             Game.UI.Dialogue.Hide();
             Game.UI.Choices.Hide();
             // 돌아선 채 끝났어도 다음 대화는 정면에서 시작합니다.
-            Game.UI.Portrait?.SetPose(UI.PortraitView.PoseFront);
-            Game.UI.Portrait?.Hide();
+            Game.UI.Portrait?.Clear();
             IsPlaying = false;
             _current = null;
 
@@ -259,7 +256,7 @@ namespace SevenDoctors.Dialogue
             if (!string.IsNullOrWhiteSpace(body)) Log.AddLine(line);
 
             ShowPortrait(line);
-            Game.UI.Dialogue.Show(speaker, string.Empty, false);
+            Game.UI.Dialogue.Show(speaker, string.Empty, false, Game.Db.CharacterColor(line.SpeakerId));
             _advanceRequested = false;
 
             // 글자가 찍히는 동안만 입이 움직입니다. 지문(화자 없음)이면 포트레이트가
@@ -380,7 +377,7 @@ namespace SevenDoctors.Dialogue
             if (string.IsNullOrEmpty(line.SpeakerId) ||
                 !Game.Db.Characters.TryGetValue(line.SpeakerId, out var character))
             {
-                Game.UI.Portrait.Hide();
+                Game.UI.Portrait.Narration();   // 혼자면 숨기고, 둘이면 둘 다 회색으로 남습니다
                 return;
             }
 

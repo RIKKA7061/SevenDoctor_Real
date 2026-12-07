@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b9133e054257dea42b118d8abfc82476
+guid: f38cb23b774b5fd42b2674fc438c622f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2736173778000513475
-    second: sorrow_back_left_mouth_0
+      213: 6821318184266433018
+    second: sorrow_back_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sorrow_back_left_mouth_0
+      name: sorrow_back_0
       rect:
         serializedVersion: 2
-        x: 193
-        y: 806
-        width: 46
-        height: 32
+        x: 140
+        y: 19
+        width: 496
+        height: 1142
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c98571ed87d8f520800000000000000
-      internalID: 2736173778000513475
+      spriteID: af10d196fb03aae50800000000000000
+      internalID: 6821318184266433018
       vertices: []
       indices: 
       edges: []

@@ -63,6 +63,19 @@ namespace SevenDoctors.UI
 
         string BodyFolder => _painted ? PaintedFolder : PlaceholderFolder;
 
+        /// <summary>지금 띄운 인물의 포트레이트키. 없으면 null.</summary>
+        public string CharacterKey => _characterKey;
+
+        /// <summary>몸이 화면에 떠 있는지.</summary>
+        public bool IsShown => _body != null && _body.gameObject.activeSelf;
+
+        /// <summary>몸·얼굴 칸. PortraitStage 가 좌우 자리를 옮길 때 씁니다.</summary>
+        internal RectTransform BodyRect => _body != null ? _body.rectTransform : null;
+        internal RectTransform FaceRect => _face != null ? _face.rectTransform : null;
+
+        /// <summary>정면 기본 자리 (앵커 x). 한 사람만 말할 때 여기 섭니다.</summary>
+        public const float DefaultAnchorX = AnchorX;
+
         // 그림에 얼굴이 이미 있으면 겹치면 얼굴이 둘이 됩니다. 뒷모습에도 눈코입이
         // 떠 있으면 안 됩니다.
         bool FaceHidden => _painted || _pose == PoseBack;

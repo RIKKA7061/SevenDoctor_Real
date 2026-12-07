@@ -40,14 +40,8 @@ SHEETS = os.path.join(ROOT, "sheets")
 INK = (34, 28, 30)
 
 CHARACTERS = {
-    "sorrow": dict(
-        body=(250, 600),
-        neck=(228, 372), cut=368, head_scale=1.2, hair=(30, 120, 220),
-        heads={
-            "side_left": ((650, 368, 1012, 668), (796, 640)),
-            "back_left": ((694, 660, 1012, 1000), (835, 946)),
-        },
-    ),
+    # 슬픔은 새 스티커 시트로 바뀌었습니다 → make_sheet_portraits.py. 옛 설정(머리 갈아 끼우기)은
+    # git 기록에 있습니다. 여기 다시 넣으면 새 그림을 옛 시트로 덮어씁니다.
     "wrath": dict(body=(260, 560)),
     "arrogance": dict(body=(250, 480)),
     "greed": dict(body=(330, 700)),

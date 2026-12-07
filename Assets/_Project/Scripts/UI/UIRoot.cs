@@ -51,7 +51,7 @@ namespace SevenDoctors.UI
         /// </summary>
         public bool ModalOpen =>
             (Log != null && Log.IsVisible) || (Menu != null && Menu.IsVisible) || (Settings != null && Settings.IsVisible);
-        public PortraitView Portrait { get; private set; }
+        public PortraitStage Portrait { get; private set; }
         public TitleView Title { get; private set; }
         public HelperBotView Bot { get; private set; }
         public RectTransform PuzzleLayer { get; private set; }
@@ -130,7 +130,7 @@ namespace SevenDoctors.UI
 
             if (!ok) return false;
 
-            Portrait = PortraitView.CreateOrBind(PortraitLayer);
+            Portrait = PortraitStage.Create(PortraitLayer);
             // 방 안에 세워 둔 소품·인물(핫스팟 그림)이 대화 초상화를 가리면 안 됩니다.
             PortraitLayer.SetAsLastSibling();
             Map = MapView.Create(Screen);
@@ -181,7 +181,7 @@ namespace SevenDoctors.UI
             PuzzleLayer = UIFactory.Rect("PuzzleLayer", Screen);
             PuzzleLayer.gameObject.SetActive(false);
 
-            Portrait = PortraitView.CreateOrBind(PortraitLayer);
+            Portrait = PortraitStage.Create(PortraitLayer);
             // 방 안에 세워 둔 소품·인물(핫스팟 그림)이 대화 초상화를 가리면 안 됩니다.
             PortraitLayer.SetAsLastSibling();
             Title = TitleView.Create(Screen);

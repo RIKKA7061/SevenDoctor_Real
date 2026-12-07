@@ -193,7 +193,9 @@ namespace SevenDoctors.UI
                     else
                     {
                         string name = Game.Db.CharacterName(e.Line.SpeakerId);
-                        Row($"<color=#{Hex(UIFactory.Accent)}>{name}</color>\n{body}", 26, TextAnchor.UpperLeft, UIFactory.Ink);
+                        // 이름만 대화창 이름표와 같은 인물색. 본문은 흰색. 색을 안 적은 인물은 예전처럼 금색 이름.
+                        var tint = Game.Db.CharacterColor(e.Line.SpeakerId);
+                        Row($"<color=#{Hex(tint ?? UIFactory.Accent)}>{name}</color>\n{body}", 26, TextAnchor.UpperLeft, UIFactory.Ink);
                     }
                     break;
 
