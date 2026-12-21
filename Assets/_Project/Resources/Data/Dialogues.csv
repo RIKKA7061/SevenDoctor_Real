@@ -17,20 +17,20 @@ dlg_front_door,1,chr_doctor,normal,"웅장한데, 어딘가 폐허 같다. 문�
 dlg_front_sloth,1,,,"어두운 그림자 속에서, 한 사람이 천천히 걸어 나왔다.","Out of the dark, someone walked slowly toward me.",[sfx:step],,,
 dlg_front_sloth,2,chr_sloth,sleepy,드디어 왔네. 너도 사고로 여기 떨어졌지?,"So you finally got here. An accident dropped you in too, didn't it?",,,,
 dlg_front_sloth,3,chr_doctor,surprised,"…당신, 나랑 똑같이 생겼잖아.",...You have my face.,[shake],,,
-dlg_front_sloth,4,chr_sloth,sleepy,그래. 나는 '나태'야.,That's right. I'm Sloth.,[get:ev_chr_sloth],,,
+dlg_front_sloth,4,chr_sloth,sleepy,그래. 나는 '바르톨라'야.,That's right. I'm Bartola.,[get:ev_chr_sloth],,,
 dlg_front_sloth,5,chr_sloth,sleepy,여긴 평행세계의 박사들이 모인— 감옥 같은 곳이고.,"This is where the doctors of parallel worlds end up. A prison, more or less.",,,,
 dlg_front_sloth,6,chr_doctor,normal,감옥…?,A prison...?,[flag:flg_met_sloth],,,여기서 선택지 분기
 dlg_front_why,1,chr_sloth,sleepy,여기 있는 박사들은 전부 타임머신을 만들다가 사고로 떨어졌어. 너처럼.,Every doctor here was building a time machine when an accident dropped her in. Same as you.,,,,임시 — 파트1·2 시트 오면 교체
 dlg_front_why,2,chr_sloth,sad,다시 만들어도 소용없어. 만들 때마다 누가 부숴.,Building another doesn't help. Someone breaks it every time.,,,,
 dlg_front_why,3,chr_doctor,surprised,…일부러 망가뜨리는 사람이 있다는 거야?,...You're saying someone wrecks them on purpose?,,,,
-dlg_front_why,4,chr_sloth,sleepy,들어가서 교만한테 도면 받아. 이 집 구조는 걔가 제일 잘 알아.,Go in and get the floor plan from Pride. She knows this house better than anyone.,,,,
+dlg_front_why,4,chr_sloth,sleepy,들어가서 베엘라한테 도면 받아. 이 집 구조는 걔가 제일 잘 알아.,Go in and get the floor plan from Beela. She knows this house better than anyone.,,,,
 dlg_front_rebuild,1,chr_doctor,normal,우린 천재잖아. 다시 만들면 되지 않아?,We're geniuses. Can't we just build another one?,,,,임시 — 파트1·2 시트 오면 교체
 dlg_front_rebuild,2,chr_sloth,sleepy,…해봤어. 몇 번인지 세는 것도 그만뒀고.,...We tried. I stopped counting how many times.,,,,
-dlg_front_rebuild,3,chr_sloth,sleepy,들어가 봐. 로비에 교만이 있을 거야. 도면은 걔가 갖고 있어.,Go on in. Pride will be in the lobby. She's the one with the floor plan.,,,,
+dlg_front_rebuild,3,chr_sloth,sleepy,들어가 봐. 로비에 베엘라가 있을 거야. 도면은 걔가 갖고 있어.,Go on in. Beela will be in the lobby. She's the one with the floor plan.,,,,
 dlg_hall_pride_first,1,,,"로비 한가운데, 누군가 도면을 펼쳐 들고 서 있었다.","In the middle of the lobby, someone stood holding an unrolled floor plan.",,,,임시 — 파트1·2 시트 오면 교체
 dlg_hall_pride_first,2,chr_pride,normal,새로 왔구나. 너도 사고로 떨어졌지?,So you're the new one. Fell in by accident too?,,,,
 dlg_hall_pride_first,3,chr_doctor,surprised,너도… 나야?,"Are you... me, too?",,,,
-dlg_hall_pride_first,4,chr_pride,normal,교만. 이 집 구조는 내가 제일 잘 알아.,Pride. I know this house better than anyone.,[get:ev_chr_pride],,,
+dlg_hall_pride_first,4,chr_pride,normal,베엘라. 이 집 구조는 내가 제일 잘 알아.,Beela. I know this house better than anyone.,[get:ev_chr_pride],,,
 dlg_hall_pride_first,5,chr_pride,normal,이거 가져가. 이 집 도면이야. 다들 층마다 자기 방에 틀어박혀 있어.,"Take this. It's the floor plan of the house. Everyone's shut away in her own room, floor by floor.",[get:ev_house_plan][flag:flg_ch1_start],,,
 dlg_hall_pride_first,6,chr_doctor,normal,도면이 손때로 반들반들하다. 아주 오래 들고 다닌 것처럼.,The plan is worn smooth with handling. As if she's carried it for a very long time.,,,,
 dlg_hall_pride_first,7,,,도면을 펼치니 저택이 한눈에 들어온다. (화면 위 '지도' 버튼이나 M 키로 언제든 펼쳐 볼 수 있다),"Unfolding the plan, the whole house comes into view. (Open it any time with the 'Map' button at the top or the M key.)",,,,지도 안내
@@ -40,20 +40,20 @@ dlg_hall_clock,2,chr_doctor,normal,창밖도 그대로다. 이 저택은 새벽 
 dlg_wrath_talk,1,chr_wrath,angry,뭘 봐. 구경났어?,What are you staring at?,,,,임시 — 파트1·2 시트 오면 교체
 dlg_wrath_talk,2,chr_doctor,normal,당신 기계도 부서졌어?,Was your machine broken too?,,,,
 dlg_wrath_talk,3,chr_wrath,angry,동력부째로 날아갔어. 누군지 잡히기만 해 봐.,"The whole drive assembly, gone. Just let me catch whoever did it.",[get:ev_chr_wrath],,,
-dlg_wrath_clue,1,chr_doctor,normal,찢어진 종이 조각들이 흩어져 있다. 아이 글씨다.,"Scraps of torn paper, scattered. A child's handwriting.",,,,찢어진 초대장 — 분노의 방
+dlg_wrath_clue,1,chr_doctor,normal,찢어진 종이 조각들이 흩어져 있다. 아이 글씨다.,"Scraps of torn paper, scattered. A child's handwriting.",,,,찢어진 초대장 — 스테파니의 방
 dlg_wrath_clue,2,chr_doctor,normal,…맞춰 보면 읽을 수 있겠어.,"...If I piece them together, I should be able to read it.",[puzzle:pzl_invitation],,,여기서 슬라이딩 퍼즐
 dlg_wrath_clue_done,1,chr_doctor,sad,"""엄마, 꼭 6시까지 와줘 — 딸이""","""Mom, please be here by six — your daughter""",[get:ev_invitation],,,퍼즐 성공 대사. 단서 플래그는 퍼즐의 성공플래그가 켭니다
-dlg_wrath_clue_done,2,chr_wrath,angry,그거 내려놔. …왜 화가 나는지 나도 몰라.,Put that down. ...I don't even know why it makes me angry.,,,,분노 반응은 시트에 없음 — 임시
+dlg_wrath_clue_done,2,chr_wrath,angry,그거 내려놔. …왜 화가 나는지 나도 몰라.,Put that down. ...I don't even know why it makes me angry.,,,,스테파니 반응은 시트에 없음 — 임시
 dlg_wrath_clue_later,1,chr_doctor,normal,…조각이 영 안 맞네. 조금 있다가 다시 해 보자.,...The pieces won't line up. I'll try again in a bit.,,,,퍼즐을 미뤘을 때
 dlg_sorrow_talk,1,chr_sorrow,sad,"…누구세요? 아, 새로 온 박사구나.",...Who's there? Oh — the new doctor.,,,,임시 — 파트1·2 시트 오면 교체
 dlg_sorrow_talk,2,chr_doctor,normal,당신 기계도 부서졌어?,Was your machine broken too?,,,,
 dlg_sorrow_talk,3,chr_sorrow,sad,응. 안쪽부터 깨져 있었어. 이상하게… 그게 별로 억울하지 않았어.,Yes. It broke from the inside. Strangely... I didn't even feel wronged.,[get:ev_chr_sorrow],,,
-dlg_sorrow_clue,1,chr_doctor,normal,케이크 초 모형 여섯 개. 전부 끝까지 녹아 있다.,Six model birthday candles. Every one burnt all the way down.,[get:ev_candles][flag:flg_clue_candles],,,다 녹아버린 초 6개 — 슬픔의 방
+dlg_sorrow_clue,1,chr_doctor,normal,케이크 초 모형 여섯 개. 전부 끝까지 녹아 있다.,Six model birthday candles. Every one burnt all the way down.,[get:ev_candles][flag:flg_clue_candles],,,다 녹아버린 초 6개 — 아리스의 방
 dlg_sorrow_clue,2,chr_sorrow,sad,이거 볼 때마다 이상하게 눈물이 나.,"Every time I look at these, I start crying. I don't know why.",[portrait:chr_sorrow:sad:side_left],,,
 dlg_arrogance_talk,1,chr_arrogance,normal,인사는 됐고. 내가 누군지는 알지? 평행세계 이론의 권위자.,Skip the greetings. You know who I am — the authority on parallel-world theory.,,,,임시 — 파트1·2 시트 오면 교체
 dlg_arrogance_talk,2,chr_doctor,normal,…그건 나도 마찬가지야.,...So am I.,,,,
 dlg_arrogance_talk,3,chr_arrogance,normal,그러니까 더 이상하지. 내 기계가 부서졌다는 게.,Which makes it stranger. That a machine of mine could break.,[get:ev_chr_arrogance],,,
-dlg_arrogance_clue,1,chr_doctor,normal,작은 트로피가 유리 진열장 안에 잠겨 있다. 진열장 바닥은 체스판이고 퀸 말 몇 개가 박혀 있다.,"A small trophy, locked in a glass case. The floor of the case is a chessboard with a few queens fixed in place.",,,,트로피 진열장 — 오만의 방
+dlg_arrogance_clue,1,chr_doctor,normal,작은 트로피가 유리 진열장 안에 잠겨 있다. 진열장 바닥은 체스판이고 퀸 말 몇 개가 박혀 있다.,"A small trophy, locked in a glass case. The floor of the case is a chessboard with a few queens fixed in place.",,,,트로피 진열장 — 레이의 방
 dlg_arrogance_clue,2,chr_arrogance,normal,퀸을 서로 안 부딪히게 다 세우면 열린대. 난 한 번도 못 열어 봤지만.,They say it opens once every queen is standing without clashing. Not that I've ever managed it.,[puzzle:pzl_trophy],,,여기서 퀸 배치 퍼즐
 dlg_arrogance_clue_done,1,chr_doctor,normal,…찰칵. 진열장이 열렸다. 시상식 트로피를 줄여 만든 모형. 받침에 날짜가 새겨져 있다.,...Click. The case opens. A scaled-down award trophy. There's a date engraved on the base.,[get:ev_trophy],,,퍼즐 성공 대사. 단서 플래그는 퍼즐의 성공플래그가 켭니다
 dlg_arrogance_clue_done,2,chr_arrogance,surprised,이거 내가 받은 거 맞지? 근데 왜 여기 있지.,"This is mine, isn't it? Then why is it here?",,,,
@@ -61,11 +61,11 @@ dlg_arrogance_clue_later,1,chr_doctor,normal,퀸이 자꾸 서로 부딪히네. 
 dlg_greed_talk,1,chr_greed,normal,손님이네. 필요한 거 있으면 말해. 이 집 물건은 다 내 손을 거쳐.,A customer. Tell me what you need — everything in this house goes through my hands.,,,,임시 — 파트1·2 시트 오면 교체
 dlg_greed_talk,2,chr_doctor,normal,타임머신 부품도?,Time machine parts too?,,,,
 dlg_greed_talk,3,chr_greed,normal,그게 제일 비싸지. 만들면 부서지니까.,Those are the priciest. Build one and it breaks.,[get:ev_chr_greed],,,
-dlg_greed_vault_locked,1,chr_doctor,normal,벽에 황동 타일 금고가 박혀 있다. 4×4 타일이 전부 어둡다.,A brass tile vault is set into the wall. All sixteen tiles are dark.,[flag:flg_greed_vault_seen],,,정원 꽃을 보기 전 — 탐욕의 방
+dlg_greed_vault_locked,1,chr_doctor,normal,벽에 황동 타일 금고가 박혀 있다. 4×4 타일이 전부 어둡다.,A brass tile vault is set into the wall. All sixteen tiles are dark.,[flag:flg_greed_vault_seen],,,정원 꽃을 보기 전 — 베르나의 방
 dlg_greed_vault_locked,2,chr_greed,normal,그건 안 팔아. 열지도 못할걸.,That's not for sale. You couldn't open it anyway.,,,,
 dlg_greed_vault_locked,3,chr_greed,normal,꽃이 피는 자리를 아는 사람만 열 수 있대. 이 집 정원 말이야.,They say only someone who knows where the flowers bloom can open it. The garden here.,,,,
 dlg_greed_vault_locked,4,chr_doctor,normal,정원… 가 봐야겠다.,The garden... I should take a look.,,,,
-dlg_greed_clue,1,chr_doctor,normal,황동 타일 금고. 4×4… 정원 화단도 4×4였지.,The brass tile vault. Four by four... so was the garden bed.,,,,정원 꽃을 본 뒤 — 탐욕의 방
+dlg_greed_clue,1,chr_doctor,normal,황동 타일 금고. 4×4… 정원 화단도 4×4였지.,The brass tile vault. Four by four... so was the garden bed.,,,,정원 꽃을 본 뒤 — 베르나의 방
 dlg_greed_clue,2,chr_doctor,normal,꽃이 핀 자리를 눌러 보자.,Let's press where the flowers bloomed.,[puzzle:pzl_greed_vault],,,여기서 타일 금고 퍼즐
 dlg_greed_clue_done,1,chr_doctor,normal,금고 안에 포장도 리본도 그대로인 선물상자가 있다. 리본에 끼운 카드에 날짜가 적혀 있다.,"Inside the vault, a gift box, wrapping and ribbon untouched. The card under the ribbon has a date on it.",[get:ev_gift],,,퍼즐 성공 대사. 단서 플래그는 퍼즐의 성공플래그가 켭니다
 dlg_greed_clue_done,2,chr_doctor,normal,이건 얼마야?,How much for this one?,,,,
@@ -74,11 +74,11 @@ dlg_greed_clue_later,1,chr_doctor,normal,…타일이 다시 어두워졌다. �
 dlg_lust_talk,1,chr_lust,normal,"새 얼굴… 아니, 같은 얼굴이지. 우리 다.","A new face... no, the same face. All of us.",,,,임시 — 파트1·2 시트 오면 교체
 dlg_lust_talk,2,chr_doctor,normal,당신 기계도?,Your machine too?,,,,
 dlg_lust_talk,3,chr_lust,normal,물론. 다들 서로 의심하느라 바빠. 보고 있으면 꽤 재밌어.,Of course. Everyone's busy suspecting everyone else. It's rather fun to watch.,[get:ev_chr_lust],,,
-dlg_lust_clue,1,chr_doctor,normal,멈춘 손목시계. 3시 12분을 가리키고 있다.,A stopped wristwatch. It reads 3:12.,[get:ev_watch][flag:flg_clue_watch],,,멈춘 손목시계 (3:12) — 색욕의 방
+dlg_lust_clue,1,chr_doctor,normal,멈춘 손목시계. 3시 12분을 가리키고 있다.,A stopped wristwatch. It reads 3:12.,[get:ev_watch][flag:flg_clue_watch],,,멈춘 손목시계 (3:12) — 지안나의 방
 dlg_lust_clue,2,chr_lust,normal,다들 이 시간에 뭔가 있었던 것처럼 굴어.,Everyone acts like something happened at this hour.,,,,
 dlg_sloth_talk,1,chr_sloth,sleepy,…또 왔어? 난 그냥 누워 있을래.,...You again? I'm just going to lie here.,,,,임시 — 파트1·2 시트 오면 교체
-dlg_sloth_talk,2,chr_sloth,sleepy,궁금한 건 교만한테 물어. 걔가 제일 잘 알아.,"If you're curious, ask Pride. She knows best.",,,,
-dlg_sloth_clue,1,chr_doctor,normal,벽에 걸린 낡은 캘린더. 6월 14일에 동그라미가 쳐져 있다.,An old calendar on the wall. June 14 is circled.,[get:ev_calendar][flag:flg_clue_calendar],,,낡은 캘린더 (6/14 동그라미) — 나태의 방
+dlg_sloth_talk,2,chr_sloth,sleepy,궁금한 건 베엘라한테 물어. 걔가 제일 잘 알아.,"If you're curious, ask Beela. She knows best.",,,,
+dlg_sloth_clue,1,chr_doctor,normal,벽에 걸린 낡은 캘린더. 6월 14일에 동그라미가 쳐져 있다.,An old calendar on the wall. June 14 is circled.,[get:ev_calendar][flag:flg_clue_calendar],,,낡은 캘린더 (6/14 동그라미) — 바르톨라의 방
 dlg_sloth_clue,2,chr_sloth,sleepy,"그날짜, 나도 계속 눈이 가더라.",That date... my eyes keep going back to it too.,,,,
 dlg_part3,1,,,로비에 모두를 불러 모았다.,I gathered everyone in the lobby.,[fade_out][fade_in],,,연결용 지문
 dlg_part3,2,chr_doctor,normal,파손 기록을 전부 모아봤어. 패턴이 있어.,I've gathered every damage record. There's a pattern.,,,,시트 파트3
@@ -96,7 +96,7 @@ dlg_accuse_start,1,chr_doctor,normal,매번 기계를 부순 게 누군지… �
 dlg_accuse_fail,1,chr_doctor,normal,…아직이야. 조금만 더 생각해 보자.,...Not yet. Let me think a little longer.,,,,
 dlg_accuse_wrong_person,1,chr_doctor,normal,…아니야. 이 사람 기계도 똑같이 부서졌어.,...No. Her machine was broken just the same.,,,,
 dlg_accuse_wrong_thing,1,chr_doctor,normal,이건 그날의 흔적이야. 누가 부쉈는지까지 말해 주진 않아.,This is a trace of that day. It doesn't tell me who did the breaking.,,,,
-dlg_part4,1,chr_doctor,normal,교만. 너는 이 집 구조를 제일 잘 안다고 했지.,Pride. You said you know this house better than anyone.,,,,시트 파트4
+dlg_part4,1,chr_doctor,normal,베엘라. 너는 이 집 구조를 제일 잘 안다고 했지.,Beela. You said you know this house better than anyone.,,,,시트 파트4
 dlg_part4,2,chr_pride,normal,응.,Yes.,[portrait:chr_pride:normal:front],,,
 dlg_part4,3,chr_doctor,normal,근데 이상해. 우리 전부 사고로 떨어졌어. 그런데 너만 처음부터 도면을 갖고 있어.,But it's strange. We all fell in by accident. And yet you alone had the floor plan from the start.,,,,
 dlg_part4,4,chr_arrogance,surprised,"……그러네. 왜 이제야 눈치챘지, 우리.",......She's right. Why are we only noticing now?,,,,
@@ -107,7 +107,7 @@ dlg_part4,8,chr_greed,angry,왜! 나갈 수 있었잖아! 전부!,Why?! We could
 dlg_part4,9,chr_pride,sad,"그날 이후로, 아무도 나갈 자격 없다고 생각했으니까.","Because after that day, I decided nobody deserved to leave.",[portrait:chr_pride:sad:side_left],,,
 dlg_part4,10,chr_doctor,surprised,"……너, 평행세계의 내가 아니지.","......You're not a parallel version of me, are you.",,,,
 dlg_part4,11,chr_pride,sad,이제야.,Only now.,[portrait:chr_pride:sad:front][goto:dlg_to_basement],,,
-dlg_to_basement,1,,,교만을 따라 5층 끝 방으로 올라갔다.,I followed Pride up to the room at the end of the fifth floor.,[room:room_pride],,,연결용 지문 — 지도의 빨간 비밀 통로
+dlg_to_basement,1,,,베엘라를 따라 5층 끝 방으로 올라갔다.,I followed Beela up to the room at the end of the fifth floor.,[room:room_pride],,,연결용 지문 — 지도의 빨간 비밀 통로
 dlg_to_basement,2,,,"그 애가 벽을 밀자, 지하로 내려가는 좁은 계단이 드러났다.","She pushed on the wall, and a narrow stairway down to the basement opened up.",,,,
 dlg_to_basement,3,,,…,...,[fade_out][room:room_basement][wait:0.4][goto:dlg_part5],,,
 dlg_part5,1,chr_pride,sad,"그 초, 기억해?",Those candles. Do you remember?,[bgm:bgm_truth][fade_in],,,시트 파트5
@@ -140,9 +140,9 @@ dlg_end_leave,1,chr_pride,sad,"그럴 줄 알았어. 상 받으러 가야지, �
 dlg_end_leave,2,,,(초 여섯 개가 다시 놓인다. 타임머신 가동),(Six candles are set out again. The time machine starts up.),[sfx:lever][shake][ending:end_leave],,,
 dlg_pride_wall,1,chr_doctor,normal,벽지 이음매로 차가운 바람이 새어 나온다.,A cold draft seeps through a seam in the wallpaper.,,,,임시 — 비밀 통로 복선
 dlg_pride_wall,2,chr_doctor,normal,"…벽 너머, 아래쪽 어딘가로 이어진 것 같다.","...It feels like it leads somewhere below, behind the wall.",,,,
-dlg_pride_passage,1,,,벽 뒤의 좁은 계단을 따라 지하로 내려간다.,I follow the narrow stairs behind the wall down below.,[sfx:step][fade_out][room:room_basement][fade_in],,,교만의 방 → 지하실 비밀 통로
-dlg_basement_stairs,1,,,좁은 계단을 올라 교만의 방으로 돌아간다.,I climb the narrow stairs back up to Pride's room.,[sfx:step][fade_out][room:room_pride][fade_in],,,지하실 → 교만의 방 비밀 통로
+dlg_pride_passage,1,,,벽 뒤의 좁은 계단을 따라 지하로 내려간다.,I follow the narrow stairs behind the wall down below.,[sfx:step][fade_out][room:room_basement][fade_in],,,베엘라의 방 → 지하실 비밀 통로
+dlg_basement_stairs,1,,,좁은 계단을 올라 베엘라의 방으로 돌아간다.,I climb the narrow stairs back up to Beela's room.,[sfx:step][fade_out][room:room_pride][fade_in],,,지하실 → 베엘라의 방 비밀 통로
 dlg_dining_table,1,chr_doctor,normal,긴 식탁. 아무도 앉지 않은 지 오래된 것 같다.,A long table. No one has sat here in a long time.,,,,임시 — 데모 방
 dlg_garden_sundial,1,chr_doctor,normal,정원 한가운데 해시계. 그림자가 한 자리에서 꼼짝도 하지 않는다.,A sundial in the middle of the garden. Its shadow hasn't moved an inch.,,,,임시 — 데모 방
-dlg_garden_flowers,1,chr_doctor,normal,4×4로 칸을 나눈 화단. 꽃은 몇 칸에만 피어 있다.,A flower bed split into a 4×4 grid. Flowers bloom in only a few squares.,[get:ev_flowers][flag:flg_clue_flowers],,,화단의 꽃 — 탐욕의 방 금고 단서
+dlg_garden_flowers,1,chr_doctor,normal,4×4로 칸을 나눈 화단. 꽃은 몇 칸에만 피어 있다.,A flower bed split into a 4×4 grid. Flowers bloom in only a few squares.,[get:ev_flowers][flag:flg_clue_flowers],,,화단의 꽃 — 베르나의 방 금고 단서
 dlg_garden_flowers,2,chr_doctor,normal,일부러 이렇게 심은 것 같아. 어디에 피었는지 기억해 두자.,Looks like they were planted this way on purpose. I'll remember where they bloom.,,,,

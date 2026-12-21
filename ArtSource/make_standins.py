@@ -29,7 +29,8 @@ STANDINS = {
     # 나태도 진짜 그림이 들어왔습니다 (make_sheet_portraits.py).
     # 주의: 슬픔 그림도 새 시트로 바뀌어서, 이걸 다시 돌리면 교만이 새 슬픔 기준으로 바뀝니다.
     #       coat_like 는 옛 슬픔의 크림색 외투에 맞춘 것이라 색이 어긋날 수 있습니다.
-    "pride":  dict(hair=(275, 0.35, 0.42), coat=(270, 0.22, 0.52)),
+    # 교만도 2026-12 진짜 그림이 들어왔습니다 (make_sheet_portraits.py, sheets/pride_sheet.webp).
+    # 옛 설정: "pride": dict(hair=(275, 0.35, 0.42), coat=(270, 0.22, 0.52)),
 }
 
 

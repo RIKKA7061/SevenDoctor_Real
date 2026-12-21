@@ -5,26 +5,26 @@ hs_lab_start,room_lab,기동 레버를 당긴다,Pull the ignition lever,look,dl
 hs_front_door,room_front,저택 문,The mansion door,look,dlg_front_door,!flg_met_sloth,FALSE,0.5260,0.5648,0.0729,0.1852,,배경의 현관문
 hs_front_sloth,room_front,그림자 속의 누군가,Someone in the shadows,talk,dlg_front_sloth,,TRUE,0.6927,0.4352,0.1250,0.3796,shadow:chr_sloth,
 hs_lobby_pride_first,room_lobby,도면을 펼쳐 든 누군가,Someone holding a floor plan,talk,dlg_hall_pride_first,!flg_ch1_start,TRUE,0.4323,0.4352,0.1354,0.4130,chr:chr_pride,임시 — 파트1·2 시트 오면 교체
-hs_pride_pride,room_pride,교만,Pride,talk,dlg_hall_pride,"flg_ch1_start,!flg_part3_done",FALSE,0.3333,0.3981,0.1354,0.4167,chr:chr_pride,
-hs_pride_accuse,room_pride,누가 부쉈는지 지목한다,Name who broke the machines,look,dlg_accuse_start,"flg_part3_done,!flg_accused",FALSE,0.3333,0.3981,0.1354,0.4167,chr:chr_pride,파트3 끝에 지목을 미뤘을 때 — 교만의 방에서 다시
-hs_lobby_clock,room_lobby,멈춘 괘종시계,The stopped grandfather clock,look,dlg_hall_clock,,FALSE,0.3229,0.2778,0.0625,0.3241,prop_clock,
-hs_lobby_records,room_lobby,파손 기록을 정리한다,Go over the damage records,look,dlg_part3,"flg_clue_invitation,flg_clue_candles,flg_clue_trophy,flg_clue_gift,flg_clue_watch,flg_clue_calendar,!flg_part3_done",FALSE,0.1562,0.7037,0.1354,0.1574,prop_records,단서 6종을 다 모으면 나타남 → 파트3
-hs_wrath_talk,room_wrath,분노,Wrath,talk,dlg_wrath_talk,,FALSE,0.7135,0.4074,0.1406,0.4259,chr:chr_wrath,
+hs_pride_pride,room_pride,베엘라,Beela,talk,dlg_hall_pride,"flg_ch1_start,!flg_part3_done",FALSE,0.3333,0.3981,0.1354,0.4167,chr:chr_pride,
+hs_pride_accuse,room_pride,누가 부쉈는지 지목한다,Name who broke the machines,look,dlg_accuse_start,"flg_part3_done,!flg_accused",FALSE,0.3333,0.3981,0.1354,0.4167,chr:chr_pride,파트3 끝에 지목을 미뤘을 때 — 베엘라의 방에서 다시
+hs_lobby_clock,room_lobby,멈춘 괘종시계,The stopped grandfather clock,look,dlg_hall_clock,,FALSE,0.1180,0.4400,0.0550,0.3200,prop_clock,
+hs_lobby_records,room_lobby,파손 기록을 정리한다,Go over the damage records,look,dlg_part3,"flg_clue_invitation,flg_clue_candles,flg_clue_trophy,flg_clue_gift,flg_clue_watch,flg_clue_calendar,!flg_part3_done",FALSE,0.3300,0.8000,0.1200,0.1400,prop_records,단서 6종을 다 모으면 나타남 → 파트3
+hs_wrath_talk,room_wrath,스테파니,Stephanie,talk,dlg_wrath_talk,,FALSE,0.7135,0.4074,0.1406,0.4259,chr:chr_wrath,
 hs_wrath_clue,room_wrath,구겨진 종이 조각,A crumpled scrap of paper,get,dlg_wrath_clue,!flg_clue_invitation,FALSE,0.1562,0.7500,0.0938,0.1204,prop_invitation,단서 오브젝트 — 누르면 슬라이딩 퍼즐
-hs_sorrow_talk,room_sorrow,슬픔,Sorrow,talk,dlg_sorrow_talk,,FALSE,0.4844,0.4074,0.1354,0.4111,chr:chr_sorrow,
+hs_sorrow_talk,room_sorrow,아리스,Aris,talk,dlg_sorrow_talk,,FALSE,0.4844,0.4074,0.1354,0.4111,chr:chr_sorrow,
 hs_sorrow_clue,room_sorrow,녹아버린 초,Burnt-down candles,get,dlg_sorrow_clue,!flg_clue_candles,TRUE,0.6771,0.3796,0.1146,0.1444,prop_candles,단서 오브젝트
-hs_arrogance_talk,room_arrogance,오만,Arrogance,talk,dlg_arrogance_talk,,FALSE,0.4688,0.4352,0.1406,0.4259,chr:chr_arrogance,
+hs_arrogance_talk,room_arrogance,레이,Rei,talk,dlg_arrogance_talk,,FALSE,0.4688,0.4352,0.1406,0.4259,chr:chr_arrogance,
 hs_arrogance_clue,room_arrogance,작은 트로피,A small trophy,get,dlg_arrogance_clue,!flg_clue_trophy,FALSE,0.0990,0.1660,0.0660,0.1210,,단서 오브젝트 — 누르면 퀸 배치 퍼즐 (미뤄도 다시 누를 수 있게 1회성 FALSE)
-hs_greed_talk,room_greed,탐욕,Greed,talk,dlg_greed_talk,,FALSE,0.3800,0.4600,0.1406,0.4259,chr:chr_greed,
+hs_greed_talk,room_greed,베르나,Berna,talk,dlg_greed_talk,,FALSE,0.3800,0.4600,0.1406,0.4259,chr:chr_greed,
 hs_greed_vault,room_greed,황동 타일 금고,The brass tile vault,look,dlg_greed_vault_locked,"!flg_clue_flowers,!flg_clue_gift",FALSE,0.5350,0.3540,0.1460,0.3270,,정원 꽃을 보기 전 — 정원으로 보내는 대사만
 hs_greed_clue,room_greed,황동 타일 금고,The brass tile vault,get,dlg_greed_clue,"flg_clue_flowers,!flg_clue_gift",FALSE,0.5350,0.3540,0.1460,0.3270,,정원 꽃을 본 뒤 — 누르면 타일 금고 퍼즐 → 선물상자 (같은 자리)
-hs_lust_talk,room_lust,색욕,Lust,talk,dlg_lust_talk,,FALSE,0.1458,0.4074,0.1406,0.4259,chr:chr_lust,
+hs_lust_talk,room_lust,지안나,Gianna,talk,dlg_lust_talk,,FALSE,0.1458,0.4074,0.1406,0.4259,chr:chr_lust,
 hs_lust_clue,room_lust,멈춘 손목시계,A stopped wristwatch,get,dlg_lust_clue,!flg_clue_watch,TRUE,0.5208,0.4259,0.0469,0.1481,prop_watch,단서 오브젝트
-hs_sloth_talk,room_sloth,나태,Sloth,talk,dlg_sloth_talk,,FALSE,0.4583,0.4074,0.1406,0.4259,chr:chr_sloth,
-hs_sloth_clue,room_sloth,벽에 걸린 캘린더,A calendar on the wall,get,dlg_sloth_clue,!flg_clue_calendar,TRUE,0.1719,0.1574,0.0885,0.1944,prop_calendar,단서 오브젝트
+hs_sloth_talk,room_sloth,바르톨라,Bartola,talk,dlg_sloth_talk,,FALSE,0.4583,0.4074,0.1406,0.4259,chr:chr_sloth,
+hs_sloth_clue,room_sloth,벽에 걸린 캘린더,A calendar on the wall,get,dlg_sloth_clue,!flg_clue_calendar,TRUE,0.2500,0.0400,0.0650,0.1500,prop_calendar,단서 오브젝트
 hs_pride_wall,room_pride,벽 틈에서 새는 바람,A draft from a crack in the wall,look,dlg_pride_wall,!flg_accused,FALSE,0.7604,0.4815,0.1042,0.2778,,임시 — 지하실 비밀 통로 복선
 hs_pride_passage,room_pride,벽 뒤 비밀 계단,The secret stairs behind the wall,look,dlg_pride_passage,flg_accused,FALSE,0.7500,0.3320,0.1250,0.4400,prop_secret_stairs,지목 뒤 — 벽 틈이 열려 지하실로 내려가는 계단
-hs_basement_stairs,room_basement,교만의 방으로 올라가는 계단,The stairs up to Pride's room,look,dlg_basement_stairs,,FALSE,0.0600,0.3320,0.1250,0.4400,prop_secret_stairs,교만의 방 벽 뒤로 이어지는 계단
-hs_dining_table,room_dining,긴 식탁,The long table,look,dlg_dining_table,,FALSE,0.2708,0.5648,0.4583,0.1759,,임시 — 데모 방
+hs_basement_stairs,room_basement,베엘라의 방으로 올라가는 계단,The stairs up to Beela's room,look,dlg_basement_stairs,,FALSE,0.0600,0.3320,0.1250,0.4400,prop_secret_stairs,베엘라의 방 벽 뒤로 이어지는 계단
+hs_dining_table,room_dining,긴 식탁,The long table,look,dlg_dining_table,,FALSE,0.2300,0.6300,0.5400,0.1300,,
 hs_garden_sundial,room_garden,해시계,The sundial,look,dlg_garden_sundial,,FALSE,0.4479,0.5093,0.1042,0.1481,,임시 — 데모 방
-hs_garden_flowers,room_garden,화단의 꽃,The flower bed,get,dlg_garden_flowers,!flg_clue_flowers,TRUE,0.2917,0.6574,0.4167,0.1019,,배경 아래쪽 화단 (해시계 밑은 비켜 잡음) — 탐욕의 방 금고 단서. 데모 배경엔 4×4 칸이 안 그려져 있음
+hs_garden_flowers,room_garden,화단의 꽃,The flower bed,get,dlg_garden_flowers,!flg_clue_flowers,TRUE,0.2917,0.6574,0.4167,0.1019,,배경 아래쪽 화단 (해시계 밑은 비켜 잡음) — 베르나의 방 금고 단서. 데모 배경엔 4×4 칸이 안 그려져 있음

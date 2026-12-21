@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bce8471d2ee50774698e3437b2bcc61d
+guid: 7e4624832759f644fb7d1cd4a72acf74
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3678549843935560358
-    second: pride_back_right_mouth_0
+      213: 6930437745208925963
+    second: lust_back_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pride_back_right_mouth_0
+      name: lust_back_0
       rect:
         serializedVersion: 2
-        x: 365
-        y: 828
-        width: 55
-        height: 29
+        x: 107
+        y: 19
+        width: 518
+        height: 1142
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a5df6af186a23fcc0800000000000000
-      internalID: -3678549843935560358
+      spriteID: b0f1325096cdd2060800000000000000
+      internalID: 6930437745208925963
       vertices: []
       indices: 
       edges: []

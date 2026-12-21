@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6b8d3829d9618664197f694f54d873ef
+guid: e5e7932fa3a352c45b731686026e0063
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1177268063874723711
-    second: bg_bedroom_0
+      213: 3366576521331403690
+    second: Firefly_gpt-image_Use_the_attached_image_as_the_exact_art_style_and_layout_reference._2D_point-and-clic_435191_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bg_bedroom_0
+      name: Firefly_gpt-image_Use_the_attached_image_as_the_exact_art_style_and_layout_reference._2D_point-and-clic_435191_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1080
+        width: 1536
+        height: 864
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f7f2aa0111f765010800000000000000
-      internalID: 1177268063874723711
+      spriteID: aabe02f528b78be20800000000000000
+      internalID: 3366576521331403690
       vertices: []
       indices: 
       edges: []

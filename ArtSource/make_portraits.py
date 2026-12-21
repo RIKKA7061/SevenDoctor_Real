@@ -42,6 +42,10 @@ INK = (34, 28, 30)
 CHARACTERS = {
     # 슬픔은 새 스티커 시트로 바뀌었습니다 → make_sheet_portraits.py. 옛 설정(머리 갈아 끼우기)은
     # git 기록에 있습니다. 여기 다시 넣으면 새 그림을 옛 시트로 덮어씁니다.
+    # 분노·오만·탐욕·색욕도 2026-12 새 스티커 시트로 바뀌었습니다 → make_sheet_portraits.py.
+    # 옛 시트(sheets/{키}_sheet.webp)용 설정은 아래에 남겨 두지만 기본으로는 돌리지 않습니다.
+}
+OLD_SHEETS = {
     "wrath": dict(body=(260, 560)),
     "arrogance": dict(body=(250, 480)),
     "greed": dict(body=(330, 700)),
@@ -171,8 +175,9 @@ def with_head(base, head, anchor, neck, scale, mirror=False):
 
 # ── 캔버스 ───────────────────────────────────────────────────────────────────
 
-def placer(fg):
-    """cut_turnaround 과 같은 배치. 같은 인물의 모든 방향이 이 한 가지 변환을 씁니다."""
+def placer(fg, fit_width=False, shrink=1.0):
+    """cut_turnaround 과 같은 배치. 같은 인물의 모든 방향이 이 한 가지 변환을 씁니다.
+    fit_width 면 옆으로 넓은 인물(길게 뻗은 머리 등)을 캔버스 폭에 맞춰 조금 작게 그립니다."""
     top, bottom = ct.figure_rows(fg)
     scale = (ct.CH * ct.FILL) / (bottom - top)
     cut = fg[top:bottom]
@@ -181,6 +186,10 @@ def placer(fg):
 
     # 인물이 캔버스 폭(700)에 다 들어오는지 — 넓은 드레스나 옆으로 뻗은 머리는 잘릴 수 있습니다.
     cols = np.nonzero(fg.any(axis=0))[0]
+    if fit_width:
+        reach = max(cx - cols.min(), cols.max() - cx)       # 다리 기준 가운데에서 먼 쪽 끝까지
+        scale = min(scale, (ct.CW / 2 - 6) / reach)
+    scale *= shrink     # 턴어라운드가 2등신이라 정면보다 머리가 커 보일 때 줄입니다
     left = ct.CW / 2 + (cols.min() - cx) * scale
     right = ct.CW / 2 + (cols.max() - cx) * scale
     if left < 0 or right > ct.CW:

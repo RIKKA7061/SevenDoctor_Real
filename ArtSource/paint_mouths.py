@@ -39,18 +39,27 @@ MOUTHS = {
     "sloth_side_left":   dict(box=(237, 406, 253, 418)),
     "sloth_side_right":  dict(box=(447, 406, 463, 418)),
 
-    # 박사 — 턴어라운드 시트(cut_turnaround.py)에서 자른 그림. 옆모습은 입이 얼굴 가장자리에
-    # 있어서 타원을 조금 안쪽으로 잡았습니다. 뒷모습은 입이 안 보이므로 없습니다.
-    "doctor":            dict(box=(332, 300, 367, 322)),
-    "doctor_side_left":  dict(box=(246, 304, 262, 319)),
-    "doctor_side_right": dict(box=(438, 304, 454, 319)),
-
-    "arrogance": dict(box=(311, 256, 343, 272)),
-    "greed":     dict(box=(376, 245, 410, 263)),
-    "wrath":     dict(box=(315, 279, 354, 298)),
-    # 색욕 — 입술이 크고 한쪽이 올라가 있어서 살색으로 먼저 덮습니다.
-    "lust":      dict(box=(296, 388, 346, 418), cover=(286, 384, 350, 421),
-                      skin=(250, 220, 209), lip=(190, 70, 92)),
+    # 2026-12 새 스티커 시트(make_sheet_portraits.py)에서 자른 박사·교만·분노·오만·탐욕·색욕.
+    # 뒷모습은 입이 안 보이므로 없습니다.
+    "doctor":              dict(box=(425, 445, 445, 457)),
+    "doctor_side_left":    dict(box=(367, 712, 381, 722)),
+    "doctor_side_right":   dict(box=(319, 712, 333, 722)),
+    "pride":               dict(box=(390, 344, 410, 354)),
+    "pride_side_left":     dict(box=(338, 352, 352, 360)),
+    "pride_side_right":    dict(box=(348, 352, 362, 360)),
+    "wrath":               dict(box=(323, 405, 353, 419)),
+    "wrath_side_left":     dict(box=(261, 385, 279, 395)),
+    "wrath_side_right":    dict(box=(421, 385, 439, 395)),
+    "arrogance":           dict(box=(288, 243, 308, 253)),
+    "arrogance_side_left": dict(box=(203, 281, 217, 289)),
+    "arrogance_side_right":dict(box=(483, 281, 497, 289)),
+    # 탐욕 — 이를 드러내고 크게 웃는 입이라, 그 웃는 입 모양 위에 벌린 입을 통째로 얹습니다.
+    "greed":               dict(box=(366, 374, 432, 402)),
+    "greed_side_left":     dict(box=(238, 401, 254, 411)),
+    "greed_side_right":    dict(box=(446, 401, 462, 411)),
+    "lust":                dict(box=(334, 280, 356, 290)),
+    "lust_side_left":      dict(box=(257, 316, 273, 324)),
+    "lust_side_right":     dict(box=(427, 316, 443, 324)),
 }
 
 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 74ce73b7a306f354dbf46eee076caa04
+guid: 9b6839a63e6bca348bb3af6cb4418014
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3206800149424621416
-    second: pride_back_left_0
+      213: -4220643426470406759
+    second: arrogance_side_right_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pride_back_left_0
+      name: arrogance_side_right_0
       rect:
         serializedVersion: 2
-        x: 80
+        x: 180
         y: 19
-        width: 518
-        height: 1128
+        width: 343
+        height: 1142
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 89830e321482f73d0800000000000000
-      internalID: -3206800149424621416
+      spriteID: 995d4a16a234d65c0800000000000000
+      internalID: -4220643426470406759
       vertices: []
       indices: 
       edges: []

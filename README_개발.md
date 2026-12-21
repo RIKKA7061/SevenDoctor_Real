@@ -476,10 +476,21 @@ Resources/Art/
 
 | 인물 | 포트레이트키 | 지금 그림 |
 |---|---|---|
-| 슬픔 | `sorrow` | 자기 그림 — 정면 + 옆 보기·돌아보기(좌우) + 입 |
-| 분노 / 오만 / 탐욕 / 색욕 | `wrath` / `arrogance` / `greed` / `lust` | 자기 그림 — 정면 + 입 |
-| 박사 | `doctor` | 자기 그림 — 턴어라운드 시트에서 정면 + 옆(좌우) + 뒤 + 입 (`sheets/doctor_turnaround.webp`) |
-| 나태 / 교만(딸) | `sloth` / `pride` | **임시** — 슬픔 그림의 머리·옷 색만 바꾼 것 (방향·입 포함) |
+| 슬픔 / 나태 | `sorrow` / `sloth` | 자기 그림 — 스티커 시트에서 정면 + 옆(좌우) + 뒤 + 입 |
+| 박사 / 교만(딸) / 분노 / 오만 / 탐욕 / 색욕 | `doctor` / `pride` / `wrath` / `arrogance` / `greed` / `lust` | 자기 그림 — **2026-12 새 스티커 시트**에서 정면 + 옆(좌우) + 뒤 + 입 (`sheets/doctor_sheet.webp`, `pride_sheet.webp`, `{키}_sheet2.webp`) |
+
+새 시트로 다시 뽑기:
+
+```
+python ArtSource/make_sheet_portraits.py doctor pride wrath arrogance greed lust
+python ArtSource/paint_mouths.py
+python -c "import sys; sys.path.insert(0,'ArtSource'); import gen_evidence as g; [g.character_card(k) for k in ['doctor','pride','wrath','arrogance','greed','lust']]"
+python -c "import sys; sys.path.insert(0,'ArtSource'); import gen_props as g; g.token()"
+```
+
+박사는 머리카락이 옆으로 길어서 캔버스 폭에 맞춰 조금 작게 그리고(`fit_width`), 턴어라운드가 2등신이라
+옆·뒤는 `shrink=0.72` 로 줄여 정면과 머리 크기를 맞춥니다. 분노 시트는 투명 배경이라 종이색 위에 얹어서 자릅니다.
+아래 박사 턴어라운드·임시 그림 설명은 옛 그림 이야기입니다 (`make_portraits.py`, `make_standins.py` 는 이제 이 인물들을 덮어쓰지 않습니다).
 
 임시 그림은 `python ArtSource/make_standins.py` 가 만듭니다 (나태 초록, 교만 검은 머리·보라 옷).
 박사는 목록에서 뺐습니다 — 다시 넣으면 진짜 그림을 임시 그림으로 덮어씁니다.

@@ -88,10 +88,12 @@ namespace SevenDoctors.UI
         RectTransform _pEyeGroup;
 
         // 1920x1080 기준. 세로 720이면 화면의 약 2/3 — 비주얼 노벨의 통상 비율입니다.
-        // 상단바(72)에 머리가 닿지 않고, 아래는 대화창(340)에 살짝 가려집니다.
-        const float Width = 420f;
-        const float Height = 720f;       // 700:1200 비율 유지
-        const float BottomOffset = 258f;
+        // 그림이 발끝까지 그린 전신이라 대화창(위 끝 332)에 옷·신발이 가리지 않게 그 바로 위에 세웁니다.
+        // 그림 캔버스는 위 40/1200, 아래 20/1200 이 비어 있어서, 이 크기면 발끝 ≈ 334, 머리 끝 ≈ 1000 —
+        // 상단바(72, 즉 1008 아래)에도 머리가 닿지 않습니다. 세로를 더 키우면 둘 중 하나에 닿습니다.
+        const float Width = 408f;
+        const float Height = 700f;       // 700:1200 비율 유지
+        const float BottomOffset = 322f;
         const float AnchorX = 0.78f;
 
         PortraitView() { }
