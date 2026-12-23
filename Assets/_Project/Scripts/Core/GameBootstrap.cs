@@ -33,6 +33,9 @@ namespace SevenDoctors.Core
         [Tooltip("끄면 시작 화면 없이 바로 게임에 들어갑니다. 대사를 손볼 때 편합니다.")]
         public bool ShowTitleOnStart = true;
 
+        /// <summary>시작 화면 음악 키 (Resources/Audio/Bgm/ 아래 파일 이름).</summary>
+        public const string TitleBgm = "bgm_title";
+
         [Tooltip("켜두면 마우스를 올린 곳에 따라 커서가 돋보기·손·말풍선으로 바뀝니다. 끄면 늘 화살표 — 누를 곳을 눈으로 찾게 하고 싶을 때 끕니다.")]
         public bool ContextCursors = true;
 
@@ -156,6 +159,7 @@ namespace SevenDoctors.Core
 
             // 마우스 커서 — 올려놓은 곳이 무엇을 하는 곳인지에 따라 모양이 바뀝니다.
             managers.AddComponent<GameCursor>().ContextCursors = ContextCursors;
+            managers.AddComponent<SevenDoctors.UI.UIClickSound>();   // UI 버튼 클릭 소리
             // 누른 자리에 빛 파문 — 맨 위 캔버스에 따로 그려서 어떤 창 위에서도 보입니다.
             managers.AddComponent<ClickEffect>().Enabled = ClickEffects;
 
@@ -211,6 +215,9 @@ namespace SevenDoctors.Core
                 // 없거나 깨졌으면 버튼이 아예 안 나옵니다 — 눌러 보고 나서야 안 된다고 하지 않습니다.
                 Game.State = GameState.Title;
                 ui.Title.Show();
+                // 로비 음악 (Resources/Audio/Bgm/bgm_title — 35.6초 구간이 이음매 없이 반복됩니다).
+                // 게임에 들어가면 첫 방의 BGM 으로 자연스럽게 넘어갑니다(크로스페이드).
+                Game.Audio?.PlayBgm(TitleBgm);
 
                 StartMode? picked = null;
                 Action<StartMode> onStart = m => picked = m;
@@ -259,10 +266,19 @@ namespace SevenDoctors.Core
             {
                 if (chosenNewGame) SaveSystem.DeleteMain();
                 Game.Room.Enter(startRoom);
-                if (!string.IsNullOrEmpty(StartDialogueId) && db.GetDialogue(StartDialogueId) != null)
-                    Game.Dialogue.Play(StartDialogueId, SaveSystem.EnableSafePoints);
+                Action prologue = () =>
+                {
+                    if (!string.IsNullOrEmpty(StartDialogueId) && db.GetDialogue(StartDialogueId) != null)
+                        Game.Dialogue.Play(StartDialogueId, SaveSystem.EnableSafePoints);
+                    else
+                        SaveSystem.EnableSafePoints();
+                };
+                // 새 파일로 시작했으면 검은 화면에 글씨만 나오는 첫 연출 → 밝아지며 프롤로그 (IntroSequence).
+                // 시작 화면을 꺼 둔 개발용 실행(ShowTitleOnStart)은 연출 없이 바로.
+                if (chosenNewGame && ShowTitleOnStart && Game.UI?.Screen != null)
+                    SevenDoctors.UI.IntroSequence.Play(Game.UI.Screen, prologue);
                 else
-                    SaveSystem.EnableSafePoints();
+                    prologue();
                 return;
             }
 
@@ -440,6 +456,8 @@ namespace SevenDoctors.Core
             // 설정·메뉴·기록창이 떠 있으면 닫는 키만 받습니다. 뒤에서 노트·지도가 따로 열리면 엉킵니다.
             // 설정은 메뉴 위에 뜨므로 먼저 닫습니다 (Esc 한 번에 하나씩).
             if (ui.Settings != null && ui.Settings.IsVisible) { if (WasEscapePressed()) ui.Settings.Hide(); return; }
+            if (ui.Title?.Credits != null && ui.Title.Credits.IsVisible) { if (WasEscapePressed()) ui.Title.Credits.Hide(); return; }
+            if (ui.Title?.Slots != null && ui.Title.Slots.IsVisible) { if (WasEscapePressed() && !ui.Title.Slots.Back()) ui.Title.Slots.Hide(); return; }
             if (ui.Menu != null && ui.Menu.IsVisible) { if (WasEscapePressed()) ui.Menu.Hide(); return; }
 
             var log = ui.Log;

@@ -49,6 +49,7 @@ namespace SevenDoctors.UI
 
             // 바깥을 누르면 닫힙니다.
             var scrim = UIFactory.Btn("Scrim", root, string.Empty, 1, new Color(0f, 0f, 0f, 0.86f), UIFactory.Ink);
+            scrim.gameObject.AddComponent<NoClickSound>();   // 창 밖 막 — 올리거나 눌러도 소리 없이
             UIFactory.Anchor(scrim.GetComponent<RectTransform>(), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var scrimCaption = scrim.GetComponentInChildren<Text>();
             if (scrimCaption != null) scrimCaption.gameObject.SetActive(false);

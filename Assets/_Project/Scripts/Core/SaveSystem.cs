@@ -48,7 +48,14 @@ namespace SevenDoctors.Core
     }
 
     /// <summary>
-    /// 세이브. 칸은 셋입니다 (Application.persistentDataPath 아래 JSON):
+    /// 세이브. 파일 자리(슬롯)가 셋이고, 슬롯마다 이어하기 · 분기점 칸이 따로 있습니다
+    /// (Application.persistentDataPath 아래 JSON — 1번 슬롯은 예전 이름 그대로라 옛 세이브가 1번에 보입니다):
+    ///
+    ///   save_main.json / save_main_2.json / save_main_3.json        슬롯별 이어하기
+    ///   save_branch.json / save_branch_2.json / save_branch_3.json  슬롯별 엔딩 분기점
+    ///   profile.json      본 엔딩 목록 (슬롯과 상관없이 하나)
+    ///
+    /// 지금 쓰는 슬롯은 Slot (시작 화면의 파일 선택 창이 SelectSlot 으로 정함). 아래 설명의 '이어하기 칸' 은 지금 슬롯의 칸입니다.
     ///
     ///   save_main.json    이어하기. 탐색으로 돌아올 때마다 자동으로, 메뉴의 '저장하기', 종료·타이틀로 갈 때
     ///   save_branch.json  엔딩 분기점. 대사에 [checkpoint] 가 달린 줄에 닿으면 자동으로
@@ -69,8 +76,21 @@ namespace SevenDoctors.Core
     {
         public const int Version = 1;
 
-        static string MainPath    => Path.Combine(Application.persistentDataPath, "save_main.json");
-        static string BranchPath  => Path.Combine(Application.persistentDataPath, "save_branch.json");
+        public const int SlotCount = 3;
+        const string PrefSlot = "save_slot";
+
+        /// <summary>지금 쓰는 파일 자리 (1~3). 정적이라 씬을 다시 불러도(재시작 · 타이틀로) 남습니다.</summary>
+        public static int Slot
+        {
+            get { if (_slot < 1) _slot = Mathf.Clamp(PlayerPrefs.GetInt(PrefSlot, 1), 1, SlotCount); return _slot; }
+            private set => _slot = value;
+        }
+        static int _slot = -1;   // 처음 물어볼 때 PlayerPrefs 에서 (정적 초기화 중엔 PlayerPrefs 를 못 부름)
+
+        static string MainPathFor(int slot)   => Path.Combine(Application.persistentDataPath, slot <= 1 ? "save_main.json" : $"save_main_{slot}.json");
+        static string BranchPathFor(int slot) => Path.Combine(Application.persistentDataPath, slot <= 1 ? "save_branch.json" : $"save_branch_{slot}.json");
+        static string MainPath    => MainPathFor(Slot);
+        static string BranchPath  => BranchPathFor(Slot);
         static string ProfilePath => Path.Combine(Application.persistentDataPath, "profile.json");
 
         // 다른 노트북에서 만들었던 단일 칸 자동 저장이 쓰던 파일. 이어하기 칸이 없을 때 한 번 옮겨 옵니다.
@@ -84,6 +104,52 @@ namespace SevenDoctors.Core
         static SaveProfile _profile;
 
         public static bool HasMain => File.Exists(MainPath);
+
+        // ── 파일 자리(슬롯) ───────────────────────────────────────────────────
+
+        /// <summary>이 슬롯으로 바꿉니다. 게임에 들어가기 전에(시작 화면) 부릅니다.</summary>
+        public static void SelectSlot(int slot)
+        {
+            slot = Mathf.Clamp(slot, 1, SlotCount);
+            if (slot != Slot) { _safe = null; _pending = false; _lastMainKey = null; }
+            Slot = slot;
+            PlayerPrefs.SetInt(PrefSlot, slot);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>슬롯을 바꾸지 않고 그 슬롯의 이어하기 칸만 읽어 봅니다 (파일 선택 창 표시용). 없으면 null.</summary>
+        public static SaveData PeekSlot(int slot)
+        {
+            if (slot <= 1) MigrateLegacy();
+            return Read(MainPathFor(slot));
+        }
+
+        /// <summary>가장 최근에 저장된 슬롯 (시작 화면 '이어 하기' 가 고름). 하나도 없으면 0.</summary>
+        public static int LatestSlot()
+        {
+            int best = 0; string bestAt = null;
+            for (int s = 1; s <= SlotCount; s++)
+            {
+                var d = PeekSlot(s);
+                if (d == null) continue;
+                string at = d.savedAt ?? string.Empty;
+                if (best == 0 || string.CompareOrdinal(at, bestAt) > 0) { best = s; bestAt = at; }
+            }
+            return best;
+        }
+
+        /// <summary>파일 선택 창의 '삭제'. 그 슬롯의 이어하기 · 분기점을 지웁니다 (본 엔딩 기록은 남김).</summary>
+        public static void DeleteSlot(int slot)
+        {
+            var paths = new List<string> { MainPathFor(slot), BranchPathFor(slot), MainPathFor(slot) + ".tmp", BranchPathFor(slot) + ".tmp" };
+            if (slot <= 1) paths.Add(LegacyPath);
+            foreach (var path in paths)
+            {
+                try { if (File.Exists(path)) File.Delete(path); }
+                catch (Exception e) { Debug.LogWarning($"[Save] 지우지 못했습니다 ({path}): {e.Message}"); }
+            }
+            if (slot == Slot) { _safe = null; _pending = false; _lastMainKey = null; }
+        }
         public static bool HasBranch => File.Exists(BranchPath);
 
         /// <summary>게임을 새로 띄울 때마다(재시작 포함). 정적 필드라 씬을 다시 불러도 남아 있습니다.</summary>
@@ -177,6 +243,30 @@ namespace SevenDoctors.Core
             return key;
         }
 
+        /// <summary>
+        /// 엔딩을 봤을 때. 엔딩 분기점 칸을 이어하기 칸에 덮어써서, 다음에 '이어 하기' 를 누르면
+        /// 엔딩 선택 직전부터 다시 흐르게 합니다 (시작 화면에 따로 분기점 버튼을 두지 않기 위해).
+        /// 분기점 칸이 없으면(체크포인트를 못 지난 엔딩) 예전처럼 마지막 탐색 순간을 저장합니다.
+        ///
+        /// 덮어쓴 뒤에는 자동 저장을 꺼 둡니다 — 엔딩 카드에서 창을 닫으면 종료 자동 저장이
+        /// 엔딩 전 탐색 순간으로 이어하기 칸을 되돌려 버립니다.
+        /// </summary>
+        public static void PromoteBranchToMain()
+        {
+            var branch = LoadBranch();
+            if (branch == null) { AutoSave(); return; }
+
+            branch.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            if (Write(MainPath, branch))
+            {
+                _lastMainKey = ProgressKey(branch);
+                Debug.Log($"[Save] 엔딩을 봐서 이어하기를 분기점으로 — {branch.resumeDialogue}:{branch.resumeLine}");
+            }
+            _safe = null;
+            _pending = false;
+            _safePointsOn = false;
+        }
+
         /// <summary>[checkpoint] 줄에 닿았을 때. 그 줄을 보여주기 직전 상태를 분기점 칸에 씁니다.</summary>
         public static void SaveCheckpoint(string dialogueId, int lineNo)
         {
@@ -244,7 +334,7 @@ namespace SevenDoctors.Core
 
         public static SaveData LoadMain()
         {
-            MigrateLegacy();
+            if (Slot <= 1) MigrateLegacy();
             return Read(MainPath);
         }
 
@@ -325,7 +415,7 @@ namespace SevenDoctors.Core
         {
             try
             {
-                if (File.Exists(MainPath) || !File.Exists(LegacyPath)) return;
+                if (File.Exists(MainPathFor(1)) || !File.Exists(LegacyPath)) return;
 
                 var old = JsonUtility.FromJson<LegacySave>(File.ReadAllText(LegacyPath));
                 if (old != null && !string.IsNullOrEmpty(old.room))
@@ -338,7 +428,7 @@ namespace SevenDoctors.Core
                     if (old.flags != null) data.flags.AddRange(old.flags);
                     if (old.evidence != null) data.evidence.AddRange(old.evidence);
                     if (old.consumed != null) data.consumed.AddRange(old.consumed);
-                    if (Write(MainPath, data)) Debug.Log($"[Save] 예전 세이브(save.json)를 이어하기 칸으로 옮겼습니다 — {data.roomId}");
+                    if (Write(MainPathFor(1), data)) Debug.Log($"[Save] 예전 세이브(save.json)를 1번 슬롯으로 옮겼습니다 — {data.roomId}");
                 }
 
                 string done = Path.Combine(Application.persistentDataPath, "save.legacy.json");
@@ -447,7 +537,7 @@ namespace SevenDoctors.Core
         /// </summary>
         public static void DeleteMain()
         {
-            foreach (var path in new[] { MainPath, MainPath + ".tmp", LegacyPath })
+            foreach (var path in Slot <= 1 ? new[] { MainPath, MainPath + ".tmp", LegacyPath } : new[] { MainPath, MainPath + ".tmp" })
             {
                 try { if (File.Exists(path)) File.Delete(path); }
                 catch (Exception e) { Debug.LogWarning($"[Save] 지우지 못했습니다 ({path}): {e.Message}"); }
@@ -457,11 +547,11 @@ namespace SevenDoctors.Core
             _lastMainKey = null;
         }
 
-        /// <summary>설정의 '세이브 초기화'. 이어하기·분기점·본 엔딩을 전부 지웁니다. 언어 설정은 남깁니다.</summary>
+        /// <summary>설정의 '세이브 초기화'. 세 슬롯의 이어하기·분기점과 본 엔딩을 전부 지웁니다. 언어 설정은 남깁니다.</summary>
         public static void DeleteAll()
         {
-            foreach (var path in new[] { MainPath, BranchPath, ProfilePath, LegacyPath,
-                                         MainPath + ".tmp", BranchPath + ".tmp", ProfilePath + ".tmp" })
+            for (int slot = 1; slot <= SlotCount; slot++) DeleteSlot(slot);
+            foreach (var path in new[] { ProfilePath, LegacyPath, ProfilePath + ".tmp" })
             {
                 try { if (File.Exists(path)) File.Delete(path); }
                 catch (Exception e) { Debug.LogError($"[Save] 지우지 못했습니다 ({path}): {e.Message}"); }

@@ -144,6 +144,92 @@ namespace SevenDoctors.Room
                 var captured = h;
                 button.onClick.AddListener(() => OnHotspotClicked(captured));
             }
+
+            BuildNav(layer);
+        }
+
+        // ── 옆방 바로가기 (2026-12-23) ─────────────────────────────────────────
+        // 지도를 펴지 않아도 이어진 방으로 갈 수 있게, 왼쪽에 '▶ 방 이름' 버튼을 세웁니다.
+        // 이어진 방: 같은 층에서 칸이 맞닿은 방, 위 · 아래층의 계단 칸(4번 칸)끼리, 지도연결에 적힌 방.
+        // 아직 열리지 않은 방은 안 보입니다. 대사 중에는 흐리게.
+
+        const int StairColumn = 4;
+
+        IEnumerable<RoomRow> Neighbors(RoomRow here)
+        {
+            foreach (var r in Game.Db.Rooms.Values)
+            {
+                if (r.Id == here.Id || !r.OnMap || !Game.Flags.Check(r.RequiredFlag)) continue;
+                bool linked = r.MapLink == here.Id || here.MapLink == r.Id;
+                bool sameFloor = r.MapFloor == here.MapFloor &&
+                                 (r.MapColumn + r.MapSpan == here.MapColumn || here.MapColumn + here.MapSpan == r.MapColumn);
+                bool stairs = Mathf.Abs(r.MapLevel - here.MapLevel) == 1 && here.MapLevel > 0 && r.MapLevel > 0 &&
+                              Covers(r, StairColumn) && Covers(here, StairColumn);
+                if (linked || sameFloor || stairs) yield return r;
+            }
+        }
+
+        static bool Covers(RoomRow r, int col) => r.MapColumn <= col && col < r.MapColumn + r.MapSpan;
+
+        void BuildNav(RectTransform layer)
+        {
+            if (!Game.Db.Rooms.TryGetValue(CurrentRoomId, out var here) || !here.OnMap) return;
+            var list = new List<RoomRow>(Neighbors(here));
+            if (list.Count == 0) return;
+            // 위층이 위에, 아래층이 아래에 오도록
+            list.Sort((a, b) => b.MapLevel != a.MapLevel ? b.MapLevel.CompareTo(a.MapLevel) : a.MapColumn.CompareTo(b.MapColumn));
+
+            var strip = new GameObject("Nav", typeof(RectTransform), typeof(CanvasGroup), typeof(NavFade)).GetComponent<RectTransform>();
+            strip.SetParent(layer, false);
+            strip.anchorMin = strip.anchorMax = new Vector2(0f, 1f);
+            strip.pivot = new Vector2(0f, 1f);
+            strip.anchoredPosition = new Vector2(24f, -150f);
+            strip.sizeDelta = new Vector2(300f, list.Count * 70f);
+
+            var pill = SevenDoctors.UI.PopupStyle.Load("bot_btn");
+            var pillHi = SevenDoctors.UI.PopupStyle.Load("bot_btn_hover");
+            for (int i = 0; i < list.Count; i++)
+            {
+                var r = list[i];
+                string arrow = r.MapLevel > here.MapLevel ? "▲" : r.MapLevel < here.MapLevel ? "▼" : "▶";
+                var b = UIFactory.Btn($"Go_{r.Id}", strip, $"{arrow}  {r.DisplayName}", 24,
+                                      pill != null ? Color.white : new Color(0.11f, 0.12f, 0.17f, 0.92f),
+                                      new Color(1f, 0.88f, 0.62f));
+                var img = b.GetComponent<Image>();
+                if (pill != null)
+                {
+                    img.sprite = pill; img.type = Image.Type.Simple;
+                    if (pillHi != null)
+                    {
+                        b.transition = Selectable.Transition.SpriteSwap;
+                        b.spriteState = new SpriteState { highlightedSprite = pillHi, pressedSprite = pillHi, selectedSprite = pill };
+                    }
+                }
+                var rt = b.GetComponent<RectTransform>();
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+                rt.pivot = new Vector2(0f, 1f);
+                rt.sizeDelta = new Vector2(290f, 58f);
+                rt.anchoredPosition = new Vector2(0f, -i * 68f);
+                var label = b.GetComponentInChildren<Text>();
+                if (label != null) { label.alignment = TextAnchor.MiddleCenter; label.font = UIFactory.BoldFont; }
+                b.gameObject.AddComponent<SevenDoctors.UI.NoClickSound>().AllowHover = true;   // 문소리가 대신함
+                CursorHint.Attach(b.gameObject, CursorKind.Move, exploringOnly: true);
+                string target = r.Id;
+                b.onClick.AddListener(() => { if (Game.CanInteract) StartCoroutine(WalkThrough(target)); });
+            }
+        }
+
+        /// <summary>대사 · 퍼즐 중에는 바로가기를 흐리게 (누르면 대사만 넘어감).</summary>
+        class NavFade : MonoBehaviour
+        {
+            CanvasGroup _g;
+            void Awake() => _g = GetComponent<CanvasGroup>();
+            void Update()
+            {
+                float target = Game.CanInteract ? 1f : 0f;
+                _g.alpha = Mathf.MoveTowards(_g.alpha, target, Time.unscaledDeltaTime * 4f);
+                _g.blocksRaycasts = Game.CanInteract;
+            }
         }
 
         /// <summary>
@@ -162,6 +248,7 @@ namespace SevenDoctors.Room
 
             var button = area.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
+            area.gameObject.AddComponent<SevenDoctors.UI.NoClickSound>();   // 방 안 조사 자리는 클릭 소리 없이
             string id = d.Id;
             button.onClick.AddListener(() =>
             {
@@ -257,7 +344,9 @@ namespace SevenDoctors.Room
 
             if (h.Type == "move")
             {
-                Enter(h.Target);
+                // 방 안의 문(좌표가 있는 이동 핫스팟)은 문소리와 짧은 암전으로 넘어갑니다
+                if (h.HasRect) StartCoroutine(WalkThrough(h.Target));
+                else Enter(h.Target);
                 return;
             }
 
@@ -269,6 +358,24 @@ namespace SevenDoctors.Room
             }
 
             Game.Dialogue.Play(h.Target, RebuildHotspots);
+        }
+
+        bool _walking;
+        System.Collections.IEnumerator WalkThrough(string roomId)
+        {
+            if (_walking) yield break;
+            if (Game.Db.Rooms.TryGetValue(roomId, out var room) && !IgnoreLocks && !Game.Flags.Check(room.RequiredFlag))
+            {
+                Enter(roomId);   // 잠겨 있으면 안내만
+                yield break;
+            }
+            _walking = true;
+            Game.Audio?.PlaySfx("door");
+            yield return Game.UI.Fade(0f, 1f, 0.35f);
+            Enter(roomId);
+            yield return new WaitForSecondsRealtime(0.15f);
+            yield return Game.UI.Fade(1f, 0f, 0.5f);
+            _walking = false;
         }
 
         public void RestoreConsumed(IEnumerable<string> ids)

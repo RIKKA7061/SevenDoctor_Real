@@ -49,6 +49,7 @@ namespace SevenDoctors.UI
 
             v._clickCatcher = bg.gameObject.AddComponent<Button>();
             v._clickCatcher.transition = Selectable.Transition.None;
+            bg.gameObject.AddComponent<NoClickSound>();   // 대사 넘기기는 클릭 소리 없이
 
             v._nameBox = UIFactory.Box("NameBox", v.Root, UIFactory.Accent);
             UIFactory.Anchor(v._nameBox.rectTransform, new Vector2(0, 1), new Vector2(0, 1),
@@ -102,8 +103,69 @@ namespace SevenDoctors.UI
             _bodyLabel.font = UIFactory.BodyFont;
             if (_nameLabel != null) _nameLabel.font = UIFactory.BoldFont;
 
+            // 대사 넘기기는 소리 없이 — 프리팹으로 되살린 창에도 꼭 붙임
+            if (_clickCatcher.GetComponent<NoClickSound>() == null) _clickCatcher.gameObject.AddComponent<NoClickSound>();
             _clickCatcher.onClick.RemoveAllListeners();
             _clickCatcher.onClick.AddListener(() => Clicked?.Invoke());
+            ApplySkin();
+        }
+
+        /// <summary>
+        /// 스팀펑크 틀 그림 (Resources/Art/UI/hud_dialogue · hud_nameplate · hud_next — ArtSource/make_hud.py).
+        /// 그림이 없으면 예전 단색 상자 그대로. 프리팹으로 되살린 창에도 같이 입힙니다.
+        /// </summary>
+        bool _skinned;
+        void ApplySkin()
+        {
+            var frame = PopupStyle.Load("hud_dialogue");
+            var plate = PopupStyle.Load("hud_nameplate");
+            var next  = PopupStyle.Load("hud_next");
+            _skinned = frame != null && plate != null;
+            if (!_skinned) return;
+
+            // 대화창 — 그림 비율(1824:296)에 맞춘 자리. 그림이 곧 클릭 판정
+            var body = _clickCatcher.GetComponent<Image>();
+            body.sprite = frame;
+            body.type = Image.Type.Simple;
+            body.color = Color.white;
+            UIFactory.Anchor(body.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(48, 36), new Vector2(-48, -8));
+
+            // 본문 — 틀 안쪽 (위는 이름표가 걸치는 만큼 더 비움)
+            UIFactory.Anchor(_bodyLabel.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(96, 50), new Vector2(-110, -62));
+            _bodyLabel.color = new Color(0.95f, 0.91f, 0.88f);
+
+            // 이름표 — 틀 왼쪽 위에 걸침 (톱니 시계 문장 + 리본)
+            _nameBox.sprite = plate;
+            _nameBox.type = Image.Type.Simple;
+            _nameBox.preserveAspect = true;
+            UIFactory.Anchor(_nameBox.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(58, -40), new Vector2(478, 66));
+            if (_nameLabel != null)
+            {
+                UIFactory.Anchor(_nameLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(122, 10), new Vector2(-44, -8));
+                _nameLabel.fontSize = 30;
+                if (_nameLabel.GetComponent<Outline>() == null)
+                {
+                    var ol = _nameLabel.gameObject.AddComponent<Outline>();
+                    ol.effectColor = new Color(0.06f, 0.03f, 0.08f, 0.9f);
+                    ol.effectDistance = new Vector2(1.5f, -1.5f);
+                }
+            }
+
+            // ▼ — 글자 대신 그림
+            if (next != null && _nextArrow != null)
+            {
+                _nextArrow.text = string.Empty;
+                UIFactory.Anchor(_nextArrow.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-126, 50), new Vector2(-84, 82));
+                if (_nextArrow.transform.Find("Icon") == null)
+                {
+                    var ic = UIFactory.Box("Icon", _nextArrow.transform, Color.white);
+                    ic.sprite = next;
+                    ic.preserveAspect = true;
+                    ic.raycastTarget = false;
+                    UIFactory.Anchor(ic.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    ic.gameObject.AddComponent<UIBob>();
+                }
+            }
         }
 
         // ── 동작 ──────────────────────────────────────────────────────────────
@@ -119,7 +181,16 @@ namespace SevenDoctors.UI
             _nameBox.gameObject.SetActive(hasSpeaker);
             if (hasSpeaker) _nameLabel.text = speakerName;
 
-            _nameBox.color = hasSpeaker && speakerColor.HasValue ? speakerColor.Value : UIFactory.Accent;
+            if (_skinned)
+            {
+                // 그림 이름표는 그대로, 인물 대사색은 이름 글자에 (밝은 파스텔이라 어두운 리본 위에서 잘 보임)
+                _nameBox.color = Color.white;
+                if (_nameLabel != null)
+                    _nameLabel.color = hasSpeaker && speakerColor.HasValue
+                        ? Color.Lerp(speakerColor.Value, Color.white, 0.25f) : new Color(0.96f, 0.88f, 0.72f);
+            }
+            else
+                _nameBox.color = hasSpeaker && speakerColor.HasValue ? speakerColor.Value : UIFactory.Accent;
 
             _bodyLabel.text = body;
             _nextArrow.gameObject.SetActive(showArrow);

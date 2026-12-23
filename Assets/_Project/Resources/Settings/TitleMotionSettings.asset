@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9b236c0eaf41c095c01d7c0a86d182, type: 3}
+  m_Name: TitleMotionSettings
+  m_EditorClassIdentifier: 
+  hoverFade: 0.25
+  restBrightness: 0.86
+  hoverScale: 1.015
+  hoverNudge: 4
+  pressScale: 0.965
+  pressIn: 0.05
+  pressOut: 0.14
+  moonOrigin: {x: 1274, y: 175}
+  moonAngle: -20
+  moonSize: {x: 380, y: 760}
+  floorGlowPos: {x: 1070, y: 840}
+  floorGlowSize: {x: 720, y: 170}
+  moonColor: {r: 0.62, g: 0.5, b: 0.95, a: 1}
+  moonMin: 0.1
+  moonMax: 0.26
+  moonPeriod: {x: 15, y: 25}
+  lanternPos: {x: 92, y: 268}
+  lanternSize: 300
+  lanternColor: {r: 1, g: 0.58, b: 0.26, a: 1}
+  lanternCoreColor: {r: 1, g: 0.86, b: 0.55, a: 1}
+  lanternIntensity: 0.38
+  lanternFlicker: 0.22
+  lanternFlickerSpeed: 2.2
+  ambientDim: 0.07
+  ambientPeriod: 14
+  dustCount: 22
+  dustSize: {x: 3, y: 9}
+  dustAlpha: {x: 0.15, y: 0.6}
+  dustSpeed: 9
+  dustLife: {x: 6, y: 12}
+  petalInterval: {x: 5, y: 11}
+  petalPool: 0
+  petalSpeed: {x: 55, y: 95}
+  petalSize: {x: 28, y: 46}
+  petalAlpha: 0.85
+  petalBeamLight: 0.45
+  windStrength: 0.6
+  windGust: 0.8
+  windChange: 0.18
+  ivySway: 14
+  lilySway: 10
+  leafFlutter: 1.6
+  windPetalPush: 45
+  moonCloud: 0.35
+  raysPos: {x: 1340, y: 140}
+  raysSize: {x: 620, y: 1100}
+  raysStrength: 0.25
+  simpleBeamWithRays: 0.2
+  mistTop: 790
+  mistHeight: 300
+  mistAlpha: 0.3
+  mistSpeed: 0.012
+  logoFloat: 0
+  logoFloatPeriod: 6.5
+  logoTilt: 0
+  logoGlow: 0.12
+  logoGlowColor: {r: 0.72, g: 0.58, b: 0.95, a: 1}
+  logoSparkGlow: 0.32
+  gemTwinkle: 0.8
+  bloomThreshold: 0.95
+  bloomIntensity: 0.55
+  bloomScatter: 0.65
+  bloomTint: {r: 0.92, g: 0.84, b: 1, a: 1}
+  vignette: 0.42
+  contrast: 14
+  saturation: 2
+  exposure: -0.3
+  vignetteSmoothness: 0.55
+  filmicTonemap: 0
+  sheenStrength: 0.35
+  sheenInterval: 9
+  sheenDuration: 1.8
+  gearSpeed: -9
+  crystalGlow: 0.35
+  crystalPeriod: 3.2

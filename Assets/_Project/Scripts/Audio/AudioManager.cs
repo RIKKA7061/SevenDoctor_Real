@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using SevenDoctors.Core;
 using UnityEngine;
 
 namespace SevenDoctors.Audio
@@ -23,6 +24,30 @@ namespace SevenDoctors.Audio
 
         public float CrossfadeSeconds = 1.1f;
 
+        // ── 플레이어가 설정 창에서 고르는 크기 (0~1) ─────────────────────────
+        // 위 BgmVolume · SfxVolume 은 '소리끼리의 균형' (개발자가 맞춤), 이건 그 위에 곱하는 '플레이어 취향'.
+        // PlayerPrefs 에 남아 다음 실행에도 그대로입니다. 목소리(대사 삐삐 소리)는 효과음 쪽을 따라갑니다.
+        const string PrefBgm = "vol_bgm", PrefSfx = "vol_sfx";
+        public static float BgmLevel { get; private set; } = 1f;
+        public static float SfxLevel { get; private set; } = 1f;
+
+        public static void SetBgmLevel(float v)
+        {
+            BgmLevel = Mathf.Clamp01(v);
+            PlayerPrefs.SetFloat(PrefBgm, BgmLevel);
+        }
+
+        public static void SetSfxLevel(float v)
+        {
+            SfxLevel = Mathf.Clamp01(v);
+            PlayerPrefs.SetFloat(PrefSfx, SfxLevel);
+        }
+
+        /// <summary>설정 창을 닫을 때 한 번 디스크에 씁니다 (막대를 끄는 동안 매번 쓰지 않게).</summary>
+        public static void SaveLevels() => PlayerPrefs.Save();
+
+        float BgmTarget => BgmVolume * BgmLevel;
+
         AudioSource _bgm, _sfx, _voice;
         AudioClip[] _vowels;
         Coroutine _fade;
@@ -32,16 +57,22 @@ namespace SevenDoctors.Audio
 
         void Awake()
         {
+            BgmLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(PrefBgm, 1f));
+            SfxLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(PrefSfx, 1f));
+
             _bgm = gameObject.AddComponent<AudioSource>();
             _bgm.loop = true;
             _bgm.playOnAwake = false;
-            _bgm.volume = BgmVolume;
+            _bgm.volume = BgmTarget;
 
             _sfx = gameObject.AddComponent<AudioSource>();
             _sfx.playOnAwake = false;
 
             _voice = gameObject.AddComponent<AudioSource>();
             _voice.playOnAwake = false;
+
+            _line = gameObject.AddComponent<AudioSource>();
+            _line.playOnAwake = false;
 
             // 모음별로 하나씩 미리 만들어 둡니다. 다섯 개뿐이라 순식간이고,
             // 말하는 도중에 만들면 그 프레임이 눈에 띄게 튑니다.
@@ -58,8 +89,8 @@ namespace SevenDoctors.Audio
             // 인스펙터에서 값을 돌려 가며 맞출 수 있게 합니다. 크로스페이드가
             // 도는 중에는 건드리지 않습니다 — 서로 볼륨을 덮어써서 뚝뚝 끊깁니다.
             if (_fade == null && _bgm != null && _bgm.isPlaying &&
-                !Mathf.Approximately(_bgm.volume, BgmVolume))
-                _bgm.volume = BgmVolume;
+                !Mathf.Approximately(_bgm.volume, BgmTarget))
+                _bgm.volume = BgmTarget;
         }
 
         // ── BGM ───────────────────────────────────────────────────────────────
@@ -107,10 +138,10 @@ namespace SevenDoctors.Audio
 
             for (float t = 0f; t < CrossfadeSeconds * 0.5f; t += Time.unscaledDeltaTime)
             {
-                _bgm.volume = Mathf.Lerp(0f, BgmVolume, t / (CrossfadeSeconds * 0.5f));
+                _bgm.volume = Mathf.Lerp(0f, BgmTarget, t / (CrossfadeSeconds * 0.5f));
                 yield return null;
             }
-            _bgm.volume = BgmVolume;
+            _bgm.volume = BgmTarget;
             _fade = null;
         }
 
@@ -122,7 +153,7 @@ namespace SevenDoctors.Audio
             if (clip == null) return;
 
             _sfx.pitch = Random.Range(0.96f, 1.04f);   // 같은 소리가 반복돼도 덜 기계적입니다
-            _sfx.PlayOneShot(clip, SfxVolume);
+            _sfx.PlayOneShot(clip, SfxVolume * SfxLevel);
         }
 
         // ── 목소리 ────────────────────────────────────────────────────────────
@@ -136,6 +167,16 @@ namespace SevenDoctors.Audio
         /// </summary>
         public void PlayVoice(char c, string speakerId)
         {
+            // 2026-12-23: 목소리(TTS) 대신 가벼운 '틱' 타자 소리 — Resources/Audio/Sfx/ui_text
+            // (Kenney Interface Sounds click_002, CC0). 인물마다 높이만 살짝 다르게. 파일이 없으면 예전 모음 소리.
+            if (_textTick == null) _textTick = Resources.Load<AudioClip>("Audio/Sfx/" + TextTickKey);
+            if (_textTick != null)
+            {
+                float p = 0.94f + (SpeakerPitch(speakerId) - 0.88f) / 0.42f * 0.16f;   // 0.94 ~ 1.10
+                _voice.pitch = p * (1f + ((c % 3) - 1) * 0.02f);
+                _voice.PlayOneShot(_textTick, TextTickVolume * SfxLevel);
+                return;
+            }
             if (_vowels == null || _vowels.Length == 0) return;
 
             // 글자마다 다른 모음을 고릅니다. 같은 모음만 이어지면 말이 아니라
@@ -147,7 +188,7 @@ namespace SevenDoctors.Audio
             float wobble = 1f + ((c % 5) - 2) * 0.035f;   // 글자에 따라 ±7% 남짓
 
             _voice.pitch = Mathf.Clamp(basePitch * wobble, 0.6f, 2.2f);
-            _voice.PlayOneShot(clip, VoiceVolume);
+            _voice.PlayOneShot(clip, VoiceVolume * SfxLevel);
         }
 
         /// <summary>
@@ -169,9 +210,48 @@ namespace SevenDoctors.Audio
         }
 
         /// <summary>말소리가 이어지는 도중에 화면이 닫히면 남은 소리를 끊습니다.</summary>
+        public const string TextTickKey = "ui_text";
+        [Range(0f, 1f)] public float TextTickVolume = 0.30f;
+        AudioClip _textTick;
+
         public void StopVoice()
         {
             if (_voice != null) _voice.Stop();
+        }
+
+        // ── 대사 음성 (성우 · TTS) ────────────────────────────────────────────
+        //
+        // Resources/Audio/Voice/<dialogue_id>_<line_no> (예: dlg_prologue_01_1) 가 있으면 그 줄에서 틉니다.
+        // 없으면 false — 그 줄은 예전처럼 글자마다 '삑삑' 말소리. 한국어 음성뿐이라 영어로 볼 때는 틀지 않습니다.
+        // 파일은 ArtSource/voice/typecast_import.py 가 Typecast 에서 받은 파일 이름을 바꿔 넣어 줍니다.
+
+        [Range(0f, 1.5f)] public float LineVolume = 1.0f;
+        AudioSource _line;
+
+        public bool LinePlaying => _line != null && _line.isPlaying;
+
+        public bool PlayLine(string key)
+        {
+            if (_line == null || Loc.IsEnglish) return false;
+            var clip = Resources.Load<AudioClip>("Audio/Voice/" + key);
+            if (clip == null) return false;
+            _line.Stop();
+            _line.clip = clip;
+            _line.volume = Mathf.Clamp01(LineVolume * SfxLevel);
+            _line.Play();
+            return true;
+        }
+
+        public void StopLine()
+        {
+            if (_line != null) _line.Stop();
+        }
+
+        /// <summary>메뉴 · 기록을 여는 동안 대사 음성을 잠깐 멈추고, 닫으면 이어서.</summary>
+        public void PauseLine(bool paused)
+        {
+            if (_line == null || _line.clip == null) return;
+            if (paused) _line.Pause(); else _line.UnPause();
         }
 
         // ── 음원 찾기 ─────────────────────────────────────────────────────────

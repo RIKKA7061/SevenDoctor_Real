@@ -104,9 +104,64 @@ namespace SevenDoctors.UI
 
             v._empty = UIFactory.Label("Empty", v._viewport, "", 26, TextAnchor.MiddleCenter, UIFactory.InkDim);
 
+            v.ApplySkin(panel, close, frame);
             v.Relocalize();
             v.Root.gameObject.SetActive(false);
             return v;
+        }
+
+        // ── 그림 입히기 (Resources/Art/UI/log_* · ui_close — ArtSource/make_hud2.py) ───────────
+        // 두루마리 판(1600×988) 안의 비율로 자리를 잡습니다. 그림이 없으면 예전 단색 판.
+
+        Sprite _divider;
+
+        void ApplySkin(Image panel, Button close, Image frame)
+        {
+            var art = PopupStyle.Load("log_panel");
+            if (art == null) return;
+            _divider = PopupStyle.Load("log_divider");
+
+            panel.sprite = art; panel.color = Color.white; panel.type = Image.Type.Simple;
+
+            // 제목 — 위 가운데 놋쇠 이름판
+            UIFactory.Anchor(_title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-170, -138), new Vector2(170, -66));
+            _title.alignment = TextAnchor.MiddleCenter;
+            _title.fontSize = 30;
+            _title.font = UIFactory.BoldFont;
+            _title.color = new Color(0.22f, 0.11f, 0.06f);
+
+            // 닫기 — 오른쪽 위 둥근 X
+            var x = PopupStyle.Load("ui_close");
+            if (x != null)
+            {
+                var img = close.GetComponent<Image>();
+                img.sprite = x; img.color = Color.white; img.preserveAspect = true;
+                UIFactory.Anchor(close.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-78, -96), new Vector2(6, -12));
+                if (_closeLabel != null) _closeLabel.gameObject.SetActive(false);
+                if (close.GetComponent<HudIconButton>() == null) close.gameObject.AddComponent<HudIconButton>();
+            }
+
+            // 대사 칸 — 양피지 안쪽, 판에 그려진 레일(오른쪽)은 비켜서
+            frame.color = new Color(0, 0, 0, 0);
+            UIFactory.Anchor(frame.rectTransform, Vector2.zero, Vector2.one, new Vector2(100, 176), new Vector2(-150, -150));
+            UIFactory.Anchor(_help.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(110, 128), new Vector2(-150, 170));
+            _help.color = new Color(0.72f, 0.62f, 0.70f);
+            _empty.color = new Color(0.80f, 0.72f, 0.78f);
+
+            // 스크롤 — 판에 그려진 놋쇠 레일 위에 압력계 손잡이
+            var track = frame.transform.Find("Scrollbar") as RectTransform;
+            var handleArt = PopupStyle.Load("log_handle");
+            if (track != null && handleArt != null)
+            {
+                track.GetComponent<Image>().color = new Color(0, 0, 0, 0);
+                // 레일: 판 오른쪽에서 100~129px, 위 181 / 아래 177px  →  frame 기준으로 옮김
+                UIFactory.Anchor(track, new Vector2(1, 0), new Vector2(1, 1), new Vector2(150 - 138, 177 - 176), new Vector2(150 - 92, -(181 - 150)));
+                var bar = track.GetComponent<Scrollbar>();
+                var h = bar.handleRect.GetComponent<Image>();
+                h.sprite = handleArt; h.color = Color.white; h.preserveAspect = true;
+                bar.handleRect.offsetMin = new Vector2(-8, 0); bar.handleRect.offsetMax = new Vector2(8, 0);
+                bar.size = 0.25f;
+            }
         }
 
         static Scrollbar BuildScrollbar(RectTransform frame)
@@ -179,6 +234,12 @@ namespace SevenDoctors.UI
             switch (e.Kind)
             {
                 case DialogueLog.Kind.Place:
+                    if (_divider != null && _built > 0)
+                    {
+                        var line = UIFactory.Box($"Div{_built}", _content, new Color(1f, 1f, 1f, 0.55f));
+                        line.sprite = _divider; line.raycastTarget = false;
+                        line.gameObject.AddComponent<LayoutElement>().minHeight = 14f;
+                    }
                     var place = Row($"— {e.Room.DisplayName} —", 22, TextAnchor.MiddleCenter, UIFactory.InkDim);
                     // 장소가 바뀌는 곳은 위를 조금 더 띄웁니다.
                     place.GetComponent<LayoutElement>().minHeight = 56f;

@@ -244,6 +244,27 @@ namespace SevenDoctors.UI
         /// </summary>
         void EnsureTopBarButtons(Transform bar)
         {
+            // 윗줄 판넬은 없앴습니다 (2026-12-23) — 배경 그림이 위까지 보이게. 방 이름은 그림 위에서도 읽히게 테두리 · 그림자.
+            var barImg = bar.GetComponent<Image>();
+            if (barImg != null) barImg.color = Color.clear;
+            if (RoomLabel != null)
+            {
+                // 방 이름 크게 (30 → 44, 송명체) — 판넬이 없어져 그림 위에 바로 놓이니 존재감 있게
+                RoomLabel.fontSize = 44;
+                RoomLabel.font = UIFactory.TitleFont;
+                RoomLabel.color = new Color(0.97f, 0.92f, 0.84f);
+                RoomLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
+            if (RoomLabel != null && RoomLabel.GetComponent<Outline>() == null)
+            {
+                var ol = RoomLabel.gameObject.AddComponent<Outline>();
+                ol.effectColor = new Color(0.05f, 0.03f, 0.07f, 0.85f);
+                ol.effectDistance = new Vector2(2, -2);
+                var sh = RoomLabel.gameObject.AddComponent<Shadow>();
+                sh.effectColor = new Color(0f, 0f, 0f, 0.5f);
+                sh.effectDistance = new Vector2(0, -4);
+            }
+
             MapButton  = EnsureBarButton(bar, "MapButton", "ui.topbar.map", -452f, -284f);
             LogButton  = EnsureBarButton(bar, "LogButton", "ui.topbar.log", -636f, -468f);
             MenuButton = EnsureBarButton(bar, "MenuButton", "ui.topbar.menu", -820f, -652f);
@@ -255,7 +276,98 @@ namespace SevenDoctors.UI
             // 방 이름은 왼쪽 끝부터 버튼들 앞까지만. 길면 증거 개수 글자와 겹칩니다.
             if (RoomLabel != null)
                 UIFactory.Anchor(RoomLabel.rectTransform, new Vector2(0, 0), new Vector2(0.45f, 1),
-                                 new Vector2(32, 0), new Vector2(0, 0));
+                                 new Vector2(36, -30), new Vector2(0, -2));   // 글자가 커진 만큼 아래로 조금 내림
+
+            SkinBarIcons();
+        }
+
+        // ── 오른쪽 위 아이콘 버튼 (2026-12-23) ─────────────────────────────────
+        // 글자 버튼 넷을 스팀펑크 아이콘 틀로 바꿉니다 (Resources/Art/UI/hud_btn_* — ArtSource/make_hud.py).
+        // 왼→오: 메뉴(톱니) · 기록(책) · 지도 · 증거 노트(돋보기). 이름은 마우스를 올리면 아래에 작게 뜹니다.
+        // 증거 개수는 노트 버튼 오른쪽 아래 작은 배지의 숫자. 그림이 없으면 예전 글자 버튼 그대로.
+        const float IconSize = 92f, IconGap = 12f, IconRight = 22f, IconTop = 10f;
+        bool _iconBar;
+
+        void SkinBarIcons()
+        {
+            if (PopupStyle.Load("hud_btn_menu") == null) return;
+            _iconBar = true;
+            SkinIcon(NotebookButton, "hud_btn_notebook", 0);
+            SkinIcon(MapButton,      "hud_btn_map", 1);
+            SkinIcon(LogButton,      "hud_btn_log", 2);
+            SkinIcon(MenuButton,     "hud_btn_menu", 3);
+
+            // 증거 개수 배지
+            var badgeSprite = PopupStyle.Load("hud_badge");
+            if (NotebookButton != null && EvidenceCountLabel != null && badgeSprite != null)
+            {
+                var badgeT = NotebookButton.transform.Find("Badge");
+                Image badge = badgeT != null ? badgeT.GetComponent<Image>() : null;
+                if (badge == null)
+                {
+                    badge = UIFactory.Box("Badge", NotebookButton.transform, Color.white);
+                    badge.sprite = badgeSprite;
+                    badge.preserveAspect = true;
+                    badge.raycastTarget = false;
+                    UIFactory.Anchor(badge.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-34, -6), new Vector2(8, 36));
+                }
+                EvidenceCountLabel.transform.SetParent(badge.transform, false);
+                UIFactory.Anchor(EvidenceCountLabel.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                EvidenceCountLabel.alignment = TextAnchor.MiddleCenter;
+                EvidenceCountLabel.fontSize = 20;
+                EvidenceCountLabel.font = UIFactory.BoldFont;
+                EvidenceCountLabel.color = new Color(0.98f, 0.95f, 0.88f);
+                EvidenceCountLabel.raycastTarget = false;
+                if (EvidenceCountLabel.GetComponent<Outline>() == null)
+                    EvidenceCountLabel.gameObject.AddComponent<Outline>().effectColor = new Color(0.03f, 0.12f, 0.14f, 0.9f);
+                badge.gameObject.SetActive(false);
+            }
+        }
+
+        static void SkinIcon(Button btn, string key, int slotFromRight)
+        {
+            if (btn == null) return;
+            var sprite = PopupStyle.Load(key);
+            if (sprite == null) return;
+
+            var rt = btn.GetComponent<RectTransform>();
+            float right = -(IconRight + slotFromRight * (IconSize + IconGap));
+            UIFactory.Anchor(rt, new Vector2(1, 1), new Vector2(1, 1),
+                             new Vector2(right - IconSize, -IconTop - IconSize), new Vector2(right, -IconTop));
+
+            var img = btn.GetComponent<Image>();
+            img.sprite = sprite;
+            img.type = Image.Type.Simple;
+            img.preserveAspect = true;
+            img.color = Color.white;
+
+            btn.transition = Selectable.Transition.ColorTint;
+            var c = btn.colors;
+            c.normalColor      = new Color(0.90f, 0.90f, 0.90f, 1f);
+            c.highlightedColor = Color.white;
+            c.selectedColor    = new Color(0.90f, 0.90f, 0.90f, 1f);
+            c.pressedColor     = new Color(0.74f, 0.74f, 0.74f, 1f);
+            c.colorMultiplier  = 1f;
+            c.fadeDuration     = 0.1f;
+            btn.colors = c;
+
+            // 글자는 이름표(툴팁)로 — 버튼 아래, 마우스를 올렸을 때만 보임. 끄지 않고 투명하게 둡니다
+            // (RelocalizeChrome 이 GetComponentInChildren 으로 찾는데, 꺼진 건 못 찾음).
+            var label = btn.GetComponentInChildren<Text>(true);
+            if (label != null)
+            {
+                label.gameObject.SetActive(true);
+                UIFactory.Anchor(label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-150, -40), new Vector2(150, -6));
+                label.alignment = TextAnchor.MiddleCenter;
+                label.fontSize = 20;
+                label.color = new Color(0.97f, 0.92f, 0.84f, 1f);
+                label.raycastTarget = false;
+                if (label.GetComponent<Outline>() == null)
+                    label.gameObject.AddComponent<Outline>().effectColor = new Color(0.04f, 0.02f, 0.06f, 0.95f);
+            }
+            var motion = btn.GetComponent<HudIconButton>();   // ?? 는 쓰지 않음 (에디터의 가짜 null)
+            if (motion == null) motion = btn.gameObject.AddComponent<HudIconButton>();
+            motion.Tip = label;
         }
 
         static Button EnsureBarButton(Transform bar, string name, string captionKey, float left, float right)
@@ -317,9 +429,31 @@ namespace SevenDoctors.UI
             Settings?.Relocalize();
         }
 
+        EvidenceAlert _evidenceAlert;
+
+        /// <summary>증거를 얻었을 때 — 그림이 노트 버튼으로 날아가고, 노트를 열 때까지 버튼이 빛남.</summary>
+        public void AlertNewEvidence(string evidenceId)
+        {
+            if (NotebookButton == null) return;
+            if (_evidenceAlert == null) _evidenceAlert = EvidenceAlert.Attach(NotebookButton, Screen);
+            _evidenceAlert.Play(evidenceId);
+        }
+
+        public void ClearEvidenceAlert()
+        {
+            if (_evidenceAlert != null) _evidenceAlert.Clear();
+        }
+
         public void RefreshEvidenceCount()
         {
             if (EvidenceCountLabel == null || Game.Evidence == null) return;
+            if (_iconBar && EvidenceCountLabel.transform.parent != null && EvidenceCountLabel.transform.parent.name == "Badge")
+            {
+                // 아이콘 줄: 노트 버튼 배지에 숫자만
+                EvidenceCountLabel.text = Game.Evidence.Count.ToString();
+                EvidenceCountLabel.transform.parent.gameObject.SetActive(Game.Evidence.Count > 0);
+                return;
+            }
             EvidenceCountLabel.text = Game.Evidence.Count > 0 ? Loc.T("ui.topbar.evidence_count", Game.Evidence.Count) : "";
         }
 
@@ -354,6 +488,102 @@ namespace SevenDoctors.UI
                 yield return null;
             }
             _fade.color = new Color(0, 0, 0, to);
+        }
+
+        // ── 경보 연출 ([alert] 태그 — 레버를 당겨 기계가 폭주할 때, 2026-12-23) ─────────────────
+        // 화면이 빨갛게 번쩍이며 맥박 치고, 가장자리는 붉게 타오르고, 가운데에 'ERROR' 가 깨지듯 깜빡입니다.
+        // 대사를 막지 않습니다 (뒤에서 저절로 사라짐).
+
+        Coroutine _alertRoutine;
+        static Sprite _edgeSprite;
+
+        public void Alert(float duration = 3.4f)
+        {
+            if (_alertRoutine != null) StopCoroutine(_alertRoutine);
+            _alertRoutine = StartCoroutine(AlertRoutine(duration));
+        }
+
+        static Sprite EdgeSprite()
+        {
+            if (_edgeSprite != null) return _edgeSprite;
+            const int N = 128;
+            var tex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[N * N];
+            for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float dx = (x + 0.5f) / N * 2f - 1f, dy = (y + 0.5f) / N * 2f - 1f;
+                float d = Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) * 0.6f + Mathf.Sqrt(dx * dx + dy * dy) * 0.4f;
+                float a = Mathf.Clamp01((d - 0.55f) / 0.45f);
+                px[y * N + x] = new Color32(255, 255, 255, (byte)(a * a * 255));
+            }
+            tex.SetPixels32(px);
+            tex.Apply();
+            _edgeSprite = Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f));
+            return _edgeSprite;
+        }
+
+        IEnumerator AlertRoutine(float duration)
+        {
+            var root = UIFactory.Rect("Alert", Screen);
+            UIFactory.Anchor(root, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            root.SetAsLastSibling();
+
+            var wash = UIFactory.Box("Wash", root, new Color(1f, 0.05f, 0.05f, 0f));
+            wash.raycastTarget = false;
+            UIFactory.Anchor(wash.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+            var edge = UIFactory.Box("Edge", root, new Color(0.85f, 0f, 0.02f, 0f));
+            edge.sprite = EdgeSprite();
+            edge.raycastTarget = false;
+            UIFactory.Anchor(edge.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+            // 위아래 경고 띠
+            var bars = new Image[2];
+            for (int i = 0; i < 2; i++)
+            {
+                bars[i] = UIFactory.Box(i == 0 ? "BarTop" : "BarBottom", root, new Color(0.9f, 0.08f, 0.06f, 0f));
+                bars[i].raycastTarget = false;
+                var a = i == 0 ? 1f : 0f;
+                UIFactory.Anchor(bars[i].rectTransform, new Vector2(0, a), new Vector2(1, a),
+                                 new Vector2(0, i == 0 ? -14 : 0), new Vector2(0, i == 0 ? 0 : 14));
+            }
+
+            var text = UIFactory.Label("Error", root, "! ERROR !", 120, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.90f, 0f));
+            text.font = UIFactory.TitleFont;
+            text.raycastTarget = false;
+            UIFactory.Anchor(text.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, 40), new Vector2(0, 240));
+            var ol = text.gameObject.AddComponent<Outline>();
+            ol.effectColor = new Color(0.55f, 0f, 0f, 0.9f);
+            ol.effectDistance = new Vector2(4f, -4f);
+            var sub = UIFactory.Label("Sub", root, "TEMPORAL OUTPUT OVERLOAD", 30, TextAnchor.MiddleCenter, new Color(1f, 0.80f, 0.78f, 0f));
+            sub.raycastTarget = false;
+            UIFactory.Anchor(sub.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, -10), new Vector2(0, 40));
+
+            const float pulse = 0.42f;   // 경보음 한 번 (빠른 맥박)
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float fade = Mathf.Clamp01(t / 0.08f) * Mathf.Clamp01((duration - t) / 0.6f);
+                float beat = 0.5f + 0.5f * Mathf.Cos(t / pulse * Mathf.PI * 2f);      // 1 → 0 → 1
+                bool glitch = Random.value < 0.12f;                                    // 가끔 확 꺼졌다 켜짐
+                float flash = t < 0.12f ? 1f - t / 0.12f : 0f;                          // 처음 한 번 번쩍
+
+                wash.color = new Color(1f, 0.05f, 0.05f, (0.10f + 0.22f * beat + 0.45f * flash) * fade);
+                edge.color = new Color(0.85f, 0f, 0.02f, (0.55f + 0.40f * beat) * fade);
+                foreach (var b in bars) b.color = new Color(0.95f, 0.10f, 0.06f, (0.5f + 0.5f * beat) * fade);
+
+                float ta = (glitch ? 0.15f : 0.75f + 0.25f * beat) * fade;
+                text.color = new Color(1f, 0.92f, 0.90f, ta);
+                sub.color = new Color(1f, 0.80f, 0.78f, ta * 0.9f);
+                // 글자가 지직거리며 옆으로 튐
+                float jx = glitch ? Random.Range(-18f, 18f) : Random.Range(-2f, 2f);
+                text.rectTransform.offsetMin = new Vector2(jx, 40);
+                text.rectTransform.offsetMax = new Vector2(jx, 240);
+                yield return null;
+            }
+
+            Destroy(root.gameObject);
+            _alertRoutine = null;
         }
 
         /// <summary>화면 흔들기. [shake] 태그가 이걸 부릅니다.</summary>

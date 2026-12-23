@@ -107,6 +107,7 @@ namespace SevenDoctors.UI
             UIFactory.Anchor(_bubbleText.rectTransform, Vector2.zero, Vector2.one,
                              new Vector2(26f, 22f), new Vector2(-26f, -22f));
 
+            SkinBubble(bubbleBox);
             _bubble.gameObject.SetActive(false);
             BuildMenu();
             _root.gameObject.SetActive(false);
@@ -165,7 +166,73 @@ namespace SevenDoctors.UI
             _inventoryButton = MenuButton(panel, "Inventory", -250f - MenuButtonSize.y - 20f, out _inventoryLabel);
             _inventoryButton.onClick.AddListener(OnInventoryChosen);
 
+            SkinMenu(panel, portrait);
             _menu.gameObject.SetActive(false);
+        }
+
+        // ── 그림 입히기 (Resources/Art/UI/bot_* — ArtSource/make_hud2.py) ─────────────────────
+
+        bool _bubbleSkinned;
+        float _bubblePadV = 46f;
+
+        /// <summary>
+        /// 놋쇠 말풍선 (왼쪽 위 안테나, 오른쪽 아래 꼬리). 글 길이에 따라 높이가 바뀌므로 9칸 늘리기 —
+        /// 모서리 · 안테나 · 꼬리는 그대로, 가운데만 늘어납니다.
+        /// </summary>
+        void SkinBubble(Image box)
+        {
+            var art = PopupStyle.Load("bot_bubble");
+            if (art == null) return;
+            // 그림(1320×421) 기준 테두리: 왼 120 · 아래 120 · 오른 190(꼬리) · 위 150(안테나)
+            var sliced = Sprite.Create(art.texture, art.rect, new Vector2(0.5f, 0.5f), art.pixelsPerUnit, 0,
+                                       SpriteMeshType.FullRect, new Vector4(120f, 120f, 190f, 150f));
+            box.sprite = sliced;
+            box.type = Image.Type.Sliced;
+            box.pixelsPerUnitMultiplier = 2f;   // 그림이 화면 크기의 두 배라 테두리도 절반으로
+            box.color = Color.white;
+            UIFactory.Anchor(_bubbleText.rectTransform, Vector2.zero, Vector2.one, new Vector2(52f, 54f), new Vector2(-84f, -66f));
+            _bubbleText.color = new Color(0.95f, 0.91f, 0.93f);
+            _bubbleText.fontSize = 26;
+            _bubblePadV = 120f;
+            _bubbleSkinned = true;
+        }
+
+        void SkinMenu(RectTransform panel, RectTransform portrait)
+        {
+            var art = PopupStyle.Load("bot_menu");
+            if (art == null) return;
+            var img = panel.GetComponent<Image>();
+            img.sprite = art; img.color = Color.white; img.type = Image.Type.Simple;
+            var outline = panel.GetComponent<Outline>();
+            if (outline != null) outline.enabled = false;
+            panel.sizeDelta = new Vector2(520f, 520f * art.rect.height / art.rect.width);
+
+            // 로봇 얼굴 — 위의 둥근 창 안 (창 가운데: 위에서 19%, 지름은 폭의 35%)
+            portrait.sizeDelta = new Vector2(150f, 172f);
+            portrait.anchoredPosition = new Vector2(0f, -panel.sizeDelta.y * 0.19f + 96f);
+
+            var pill = PopupStyle.Load("bot_btn");
+            var pillHi = PopupStyle.Load("bot_btn_hover");
+            float top = -panel.sizeDelta.y * 0.50f;
+            foreach (var b in new[] { _talkButton, _inventoryButton })
+            {
+                if (b == null || pill == null) continue;
+                var bi = b.GetComponent<Image>();
+                bi.sprite = pill; bi.color = Color.white; bi.type = Image.Type.Simple;
+                var o = b.GetComponent<Outline>();
+                if (o != null) o.enabled = false;
+                if (pillHi != null)
+                {
+                    b.transition = Selectable.Transition.SpriteSwap;
+                    b.spriteState = new SpriteState { highlightedSprite = pillHi, selectedSprite = pill, pressedSprite = pillHi };
+                }
+                var rt = b.GetComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(400f, 400f * pill.rect.height / pill.rect.width);
+                rt.anchoredPosition = new Vector2(0f, top);
+                top -= rt.sizeDelta.y + 18f;
+                var t = b.GetComponentInChildren<Text>();
+                if (t != null) t.color = new Color(1f, 0.88f, 0.62f);
+            }
         }
 
         static Button MenuButton(RectTransform panel, string name, float top, out Text label)
@@ -257,7 +324,8 @@ namespace SevenDoctors.UI
             // 붙어 있으면 빈 공간이 그대로 보입니다.
             float textHeight = _bubbleText.preferredHeight;
             _bubble.sizeDelta = new Vector2(_bubble.sizeDelta.x,
-                                            Mathf.Clamp(textHeight + 46f, 96f, 340f));
+                                            _bubbleSkinned ? Mathf.Clamp(textHeight + _bubblePadV, 150f, 420f)
+                                                           : Mathf.Clamp(textHeight + 46f, 96f, 340f));
 
             _bubble.gameObject.SetActive(true);
             ApplyFace("happy");

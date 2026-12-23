@@ -9,7 +9,7 @@ namespace SevenDoctors.UI
     ///
     ///   계속하기   닫기
     ///   저장하기   이어하기 칸에 지금을 저장. 탐색 중에만 됩니다 — 대사·퍼즐 도중엔 그 자리를 담을 수 없습니다
-    ///   설정       언어 · 세이브 초기화
+    ///   설정       언어 · 화면 모드 · 해상도 · 세이브 초기화
     ///   타이틀로   자동 저장하고 시작 화면으로
     ///   게임 종료  자동 저장하고 끕니다
     /// </summary>
@@ -32,50 +32,38 @@ namespace SevenDoctors.UI
             var v = new MenuView { Root = UIFactory.Rect("Menu", screen) };
 
             var scrim = UIFactory.Btn("Scrim", v.Root, string.Empty, 1, UIFactory.Scrim, UIFactory.Ink);
+            scrim.gameObject.AddComponent<NoClickSound>();   // 창 밖 막 — 올리거나 눌러도 소리 없이
             UIFactory.Anchor(scrim.GetComponent<RectTransform>(), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var blank = scrim.GetComponentInChildren<Text>();
             if (blank != null) blank.gameObject.SetActive(false);
             scrim.transition = Selectable.Transition.None;
             scrim.onClick.AddListener(v.Hide);
 
-            var panel = UIFactory.Box("Panel", v.Root, UIFactory.PanelSolid);
-            UIFactory.Anchor(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                             new Vector2(-300, -300), new Vector2(300, 300));
-            panel.raycastTarget = true;
+            // 창 그림(popup_frame) — 설정 창과 같은 틀에서 안쪽을 비운 것. 좌표는 그림 기준 (PopupStyle).
+            var panel = PopupStyle.Panel(v.Root, "popup_frame").transform;
 
-            v._title = UIFactory.Label("Title", panel.transform, "", 36, TextAnchor.UpperCenter, UIFactory.Accent);
-            UIFactory.Anchor(v._title.rectTransform, new Vector2(0, 1), new Vector2(1, 1),
-                             new Vector2(40, -88), new Vector2(-40, -32));
+            v._title = PopupStyle.Label(panel, "Title", 150, 108, 510, 190, 46, TextAnchor.MiddleCenter, PopupStyle.Title);
+            v._title.font = UIFactory.TitleFont;
 
-            var list = UIFactory.Rect("List", panel.transform);
-            UIFactory.Anchor(list, new Vector2(0, 0), new Vector2(1, 1), new Vector2(60, 40), new Vector2(-60, -112));
-            UIFactory.VLayout(list, 14, new RectOffset(0, 0, 0, 0), TextAnchor.UpperCenter);
+            // 버튼 목록: 위 장식선(y≈202) 아래부터 아래 장식선(y≈636) 위까지
+            var list = UIFactory.Rect("List", panel);
+            PopupStyle.Place(list, 95, 224, 565, 626);
+            UIFactory.VLayout(list, 6, new RectOffset(0, 0, 0, 0), TextAnchor.UpperCenter);
 
-            v._resume = AddButton(list, "Resume", 68, new Color(0.20f, 0.17f, 0.10f), UIFactory.Accent, v.Hide);
-            v._save = AddButton(list, "Save", 68, new Color(0.13f, 0.14f, 0.19f), UIFactory.Ink, v.OnSave);
-            v._saveButton = v._save.GetComponentInParent<Button>();
+            PopupStyle.MenuButton(list, "Resume", true, 64, v.Hide, out v._resume);
+            v._saveButton = PopupStyle.MenuButton(list, "Save", false, 64, v.OnSave, out v._save);
 
-            v._status = UIFactory.Label("Status", list, "", 20, TextAnchor.UpperCenter, UIFactory.InkDim);
+            v._status = UIFactory.Label("Status", list, "", 19, TextAnchor.MiddleCenter, PopupStyle.Dim);
             UIFactory.Height(v._status.gameObject, 34);
 
-            v._settings = AddButton(list, "Settings", 64, new Color(0.13f, 0.14f, 0.19f), UIFactory.Ink,
-                                    () => Game.UI.Settings?.Show());
-            v._toTitle = AddButton(list, "ToTitle", 64, new Color(0.13f, 0.14f, 0.19f), UIFactory.Ink,
-                                   GameBootstrap.ReturnToTitle);
-            v._quit = AddButton(list, "Quit", 60, new Color(0.13f, 0.14f, 0.19f), UIFactory.InkDim,
-                                GameBootstrap.QuitGame);
+            PopupStyle.MenuButton(list, "Settings", false, 64, () => Game.UI.Settings?.Show(), out v._settings);
+            PopupStyle.MenuButton(list, "ToTitle", false, 64, GameBootstrap.ReturnToTitle, out v._toTitle);
+            PopupStyle.MenuButton(list, "Quit", false, 64, GameBootstrap.QuitGame, out v._quit);
+            v._quit.color = PopupStyle.Dim;
 
             v.Relocalize();
             v.Root.gameObject.SetActive(false);
             return v;
-        }
-
-        static Text AddButton(RectTransform list, string name, float height, Color bg, Color fg, UnityEngine.Events.UnityAction onClick)
-        {
-            var btn = UIFactory.Btn(name, list, "", 28, bg, fg);
-            UIFactory.Height(btn.gameObject, height);
-            btn.onClick.AddListener(onClick);
-            return UIFactory.EnsureLabel(btn, 28, fg);
         }
 
         public void Relocalize()
@@ -111,6 +99,7 @@ namespace SevenDoctors.UI
             if (_status == null) return;
             bool can = SaveSystem.CanSaveNow;
             if (_saveButton != null) _saveButton.interactable = can;
+            if (_save != null) _save.color = can ? PopupStyle.Cream : new Color(0.55f, 0.50f, 0.58f);   // 흐린 틀에 맞춰 글자도 흐리게
 
             if (!can) _status.text = Loc.T("ui.menu.save_blocked");
             else if (SaveSystem.HasMain) _status.text = Loc.T("ui.menu.last_save", SaveSystem.Describe(SaveSystem.LoadMain()));

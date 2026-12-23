@@ -8,13 +8,13 @@ namespace SevenDoctors.UI
     /// <summary>
     /// 엔딩 카드. 대사 연출태그 [ending:엔딩ID] 가 그 줄을 넘기는 순간 부릅니다.
     ///
-    /// 화면을 검게 덮고 Endings 시트의 엔딩명을 띄운 뒤, '처음으로' 를 누르면 게임을
-    /// 처음부터 다시 시작합니다. 여기가 끝이라 돌아오지 않습니다 — 코루틴은 씬이
+    /// 화면을 검게 덮고 Endings 시트의 엔딩명을 띄운 뒤, '타이틀로' 를 누르면 시작 화면으로
+    /// 돌아갑니다. 여기가 끝이라 돌아오지 않습니다 — 코루틴은 씬이
     /// 다시 불릴 때까지 기다리기만 합니다. 그래서 대화 뒤쪽 줄은 실행되지 않습니다.
     ///
     /// 본 엔딩은 여기서 기록합니다(SaveSystem.MarkEndingSeen). 카드 아래에 엔딩 목록을 —
-    /// 본 것은 이름, 아직 못 본 것은 ??? 로 — 늘어놓고, 엔딩 분기점 세이브가 있으면
-    /// '분기점으로' 버튼이 나옵니다. 누르면 엔딩 선택지 바로 앞에서 다시 시작합니다.
+    /// 본 것은 이름, 아직 못 본 것은 ??? 로 — 늘어놓습니다. 엔딩 분기점 세이브가 있으면 이어하기 칸을
+    /// 그걸로 바꿔 두므로, 시작 화면에서 '이어 하기' 를 누르면 엔딩 선택지 바로 앞에서 다시 시작합니다.
     /// </summary>
     public static class EndingView
     {
@@ -26,9 +26,9 @@ namespace SevenDoctors.UI
             var ending = Game.Db.FindEnding(endingId);
             string title = ending != null ? ending.DisplayName : endingId;
             SaveSystem.MarkEndingSeen(endingId);
-            // 끝까지 왔으니 이어하기 칸도 갱신합니다 (마지막 탐색 순간 — 보통 지목 직전).
-            // 분기점에서 불러와 본 엔딩이면 탐색 순간이 없으니 이어하기 칸은 그대로 남습니다.
-            SaveSystem.AutoSave();
+            // 이어하기 칸을 엔딩 선택 직전(분기점)으로 바꿉니다 — 다음에 이어 하기를 누르면 다른 엔딩을 고르러 갑니다.
+            // 분기점 칸이 없으면 예전처럼 마지막 탐색 순간을 저장합니다.
+            SaveSystem.PromoteBranchToMain();
 
             ui.Dialogue.Hide();
             ui.Choices.Hide();
@@ -62,24 +62,18 @@ namespace SevenDoctors.UI
                              new Vector2(0f, -150f), new Vector2(0f, -70f));
             seen.lineSpacing = 1.4f;
 
-            // 분기점 세이브가 있으면 버튼 둘을 나란히, 없으면 '처음으로' 하나만 가운데.
-            StartMode? next = null;
-            bool hasBranch = SaveSystem.HasBranch;
-            var restartBtn = UIFactory.Btn("Restart", root, Loc.T("ui.ending.restart"), 28,
-                                           new Color(0.16f, 0.15f, 0.11f), UIFactory.Accent);
-            UIFactory.Anchor(restartBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                             hasBranch ? new Vector2(20f, -280f) : new Vector2(-160f, -280f),
-                             hasBranch ? new Vector2(340f, -210f) : new Vector2(160f, -210f));
-            restartBtn.onClick.AddListener(() => next = StartMode.NewGame);
+            // 버튼은 '타이틀로' 하나. 다른 엔딩은 시작 화면의 '이어 하기' 로 (엔딩 선택 직전에서 이어집니다).
+            bool done = false;
+            var toTitle = UIFactory.Btn("ToTitle", root, Loc.T("ui.ending.restart"), 28,
+                                        new Color(0.16f, 0.15f, 0.11f), UIFactory.Accent);
+            UIFactory.Anchor(toTitle.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                             new Vector2(-160f, -280f), new Vector2(160f, -210f));
+            toTitle.onClick.AddListener(() => done = true);
 
-            if (hasBranch)
-            {
-                var branchBtn = UIFactory.Btn("Branch", root, Loc.T("ui.ending.to_branch"), 28,
-                                              new Color(0.16f, 0.15f, 0.11f), UIFactory.Accent);
-                UIFactory.Anchor(branchBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                                 new Vector2(-340f, -280f), new Vector2(-20f, -210f));
-                branchBtn.onClick.AddListener(() => next = StartMode.Branch);
-            }
+            var note = UIFactory.Label("Note", root, SaveSystem.HasBranch ? Loc.T("ui.ending.continue_note") : "", 20,
+                                       TextAnchor.UpperCenter, UIFactory.InkDim);
+            UIFactory.Anchor(note.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f),
+                             new Vector2(0f, -340f), new Vector2(0f, -296f));
 
             for (float t = 0f; t < FadeSeconds; t += Time.deltaTime)
             {
@@ -88,10 +82,9 @@ namespace SevenDoctors.UI
             }
             group.alpha = 1f;
 
-            while (next == null) yield return null;
+            while (!done) yield return null;
 
-            // '처음으로' 는 시작 화면으로, '분기점으로' 는 시작 화면을 건너뛰고 바로 분기점에서.
-            GameBootstrap.Restart(next == StartMode.Branch ? StartMode.Branch : (StartMode?)null);
+            GameBootstrap.Restart(null);   // 시작 화면으로
             while (true) yield return null;
         }
 

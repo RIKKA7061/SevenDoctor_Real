@@ -1,0 +1,11 @@
+BigSoundBank.com — CC0 (public domain). 출처 표기 의무 없음.
+  bsb_3061.wav  Industrial switch #1 (ID 3061)  https://bigsoundbank.com/industrial-switch-1-s3061.html  → Sfx/lever.ogg (앞 1.4초)
+  bsb_3411.wav  Evacuation Alarm #1 (ID 3411, Axeline T.)  https://bigsoundbank.com/evacuation-alarm-1-s3411.html  → Sfx/alarm.ogg (앞 3.2초, -6dB)
+
+Kenney Interface Sounds (kenney.nl, CC0) — ArtSource/audio/kenney_interface/
+  click_002.ogg → Sfx/ui_text.ogg (대사 타자 소리, 후보 F)
+
+Kenney RPG Audio (kenney.nl, CC0) — ArtSource/audio/kenney_rpg/
+  doorOpen_2.ogg → Sfx/door.ogg (방 문으로 이동할 때)
+Kenney UI Audio (kenney.nl, CC0) — ArtSource/audio/kenney_ui/
+  click3.ogg → Sfx/ui_click.ogg (버튼 클릭). 예전 'minimal ui pop' 은 ArtSource/sfx/ui_click_minimalpop_backup.wav

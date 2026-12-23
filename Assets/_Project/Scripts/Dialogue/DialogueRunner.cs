@@ -30,6 +30,7 @@ namespace SevenDoctors.Dialogue
         public DialogueLog Log { get; } = new DialogueLog();
 
         bool _advanceRequested;
+        int _startFrame;   // 대화를 연 그 클릭이 곧바로 첫 줄을 넘기지 않게
         Coroutine _current;
 
         void Awake()
@@ -55,7 +56,8 @@ namespace SevenDoctors.Dialogue
         /// </summary>
         void Update()
         {
-            if (!IsPlaying || !WasAdvanceKeyPressed()) return;
+            if (!IsPlaying) return;
+            if (!WasAdvanceKeyPressed() && !(Time.frameCount - _startFrame > 1 && WasRoomClicked())) return;
             if (Game.State == GameState.InPuzzle) return;
             if (Game.UI == null) return;
             if (Game.UI.Notebook != null && Game.UI.Notebook.IsVisible) return;
@@ -63,6 +65,27 @@ namespace SevenDoctors.Dialogue
             if (Game.UI.Choices != null && Game.UI.Choices.IsVisible) return;
 
             _advanceRequested = true;
+        }
+
+        static readonly List<UnityEngine.EventSystems.RaycastResult> _hits = new List<UnityEngine.EventSystems.RaycastResult>();
+
+        /// <summary>
+        /// 대화창 밖, 방 그림(배경 · 핫스팟 · 인물) 이나 빈 곳을 눌렀을 때도 다음으로 (2026-12-23).
+        /// 윗줄 아이콘 · 창 · 선택지처럼 다른 UI 를 누른 건 넘기지 않습니다. 대화창 자체는 Clicked 가 맡습니다.
+        /// </summary>
+        static bool WasRoomClicked()
+        {
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (mouse == null || es == null || !mouse.leftButton.wasPressedThisFrame || Game.UI == null) return false;
+            var ped = new UnityEngine.EventSystems.PointerEventData(es) { position = mouse.position.ReadValue() };
+            _hits.Clear();
+            es.RaycastAll(ped, _hits);
+            if (_hits.Count == 0) return true;
+            var t = _hits[0].gameObject.transform;
+            return (Game.UI.BackgroundLayer != null && t.IsChildOf(Game.UI.BackgroundLayer))
+                || (Game.UI.HotspotLayer != null && t.IsChildOf(Game.UI.HotspotLayer))
+                || (Game.UI.PortraitLayer != null && t.IsChildOf(Game.UI.PortraitLayer));
         }
 
         static bool WasAdvanceKeyPressed()
@@ -119,6 +142,7 @@ namespace SevenDoctors.Dialogue
         IEnumerator RunRoutine(string startId, int startLine, Action onComplete)
         {
             IsPlaying = true;
+            _startFrame = Time.frameCount;
             var previousState = Game.State;
             Game.State = GameState.InDialogue;
 
@@ -264,6 +288,12 @@ namespace SevenDoctors.Dialogue
             bool lipSync = !string.IsNullOrEmpty(line.SpeakerId) && Game.UI.Portrait != null;
             if (lipSync) Game.UI.Portrait.SetSpeaking(true);
 
+            // 대사 음성(Typecast TTS)이 있으면 틀고, 그 줄은 '삑삑' 말소리를 내지 않습니다.
+            Game.Audio?.StopLine();
+            bool voiced = !string.IsNullOrWhiteSpace(body) && Game.Audio != null
+                          && Game.Audio.PlayLine($"{line.DialogueId}_{line.LineNo}");
+            bool linePaused = false;
+
             // 타이핑
             int shown = 0;
             float timer = 0f;
@@ -273,7 +303,12 @@ namespace SevenDoctors.Dialogue
                 if (_advanceRequested) { shown = body.Length; _advanceRequested = false; break; }
 
                 // 대화 기록·메뉴를 보는 동안에는 타이핑과 말소리를 멈춥니다.
-                if (Game.UI.ModalOpen) { yield return null; continue; }
+                if (Game.UI.ModalOpen)
+                {
+                    if (voiced && !linePaused) { Game.Audio.PauseLine(true); linePaused = true; }
+                    yield return null; continue;
+                }
+                if (linePaused) { Game.Audio.PauseLine(false); linePaused = false; }
 
                 timer += Time.deltaTime;
                 while (timer >= CharInterval && shown < body.Length)
@@ -281,24 +316,36 @@ namespace SevenDoctors.Dialogue
                     timer -= CharInterval;
                     shown++;
 
-                    if (lipSync && ShouldVoice(body[shown - 1], ref sinceVoice))
+                    if (lipSync && !voiced && ShouldVoice(body[shown - 1], ref sinceVoice))
                         Game.Audio?.PlayVoice(body[shown - 1], line.SpeakerId);
                 }
                 Game.UI.Dialogue.SetBodyTyping(body, shown);
                 yield return null;
             }
 
-            if (lipSync) Game.UI.Portrait.SetSpeaking(false);
             Game.Audio?.StopVoice();
 
             Game.UI.Dialogue.SetBody(body);
             Game.UI.Dialogue.SetArrow(true);
 
             // 클릭 대기 (같은 프레임에 눌린 클릭이 그대로 먹히지 않게 한 프레임 비움)
+            // 음성이 아직 나오는 동안은 입도 계속 움직이고, 음성이 끝나면 입을 닫습니다.
             yield return null;
             _advanceRequested = false;
-            while (!_advanceRequested) yield return null;
+            while (!_advanceRequested)
+            {
+                bool talking = voiced && (Game.Audio.LinePlaying || linePaused);
+                if (Game.UI.ModalOpen)
+                {
+                    if (voiced && !linePaused && Game.Audio.LinePlaying) { Game.Audio.PauseLine(true); linePaused = true; }
+                }
+                else if (linePaused) { Game.Audio.PauseLine(false); linePaused = false; }
+                if (lipSync) Game.UI.Portrait.SetSpeaking(talking && !linePaused);
+                yield return null;
+            }
             _advanceRequested = false;
+            if (lipSync) Game.UI.Portrait.SetSpeaking(false);
+            Game.Audio?.StopLine();   // 넘기면 음성도 끊음
 
             Game.UI.Dialogue.SetArrow(false);
         }
@@ -334,6 +381,11 @@ namespace SevenDoctors.Dialogue
                     case "wait":
                         if (float.TryParse(tag.Value, out var seconds))
                             yield return new WaitForSeconds(Mathf.Clamp(seconds, 0f, 10f));
+                        break;
+
+                    case "alert":   // 화면이 빨갛게 번쩍이는 경보 (대사를 막지 않음). [alert:초] 로 길이
+                        Game.UI.Alert(float.TryParse(tag.Value, System.Globalization.NumberStyles.Float,
+                                                     System.Globalization.CultureInfo.InvariantCulture, out var secs) && secs > 0f ? secs : 3.4f);
                         break;
 
                     case "shake":
@@ -424,6 +476,7 @@ namespace SevenDoctors.Dialogue
                             Log.AddEvidence(ev);
                             Game.UI.Toast(Loc.T("ui.evidence.gained", label));
                             Game.UI.RefreshEvidenceCount();
+                            Game.UI.AlertNewEvidence(tag.Value);
                         }
                         break;
                 }

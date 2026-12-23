@@ -46,6 +46,7 @@ namespace SevenDoctors.EditorTools
             else if (assetPath.Contains("/Characters/"))  importer.maxTextureSize = 2048;
             else if (assetPath.Contains("/Portraits/"))   importer.maxTextureSize = 2048;
             else if (assetPath.Contains("/Faces/"))       importer.maxTextureSize = 2048;
+            else if (assetPath.Contains("/UI/"))          importer.maxTextureSize = 2048;   // 시작 화면 로고(1672px)가 1024 로 뭉개지지 않게
             else if (assetPath.Contains("/Evidence/"))    importer.maxTextureSize = 1024;   // 노트에서 크게 보기 때문에
             else                                          importer.maxTextureSize = 1024;
 
@@ -53,6 +54,34 @@ namespace SevenDoctors.EditorTools
             importer.textureCompression = assetPath.Contains("/FX/")
                 ? TextureImporterCompression.Uncompressed
                 : TextureImporterCompression.CompressedHQ;
+            // 시작 화면의 큰 그림(로고 · 보석 별 · 덩굴 · 백합 · 꽃잎)은 화면 크기에 따라 많이 줄어들어 그려집니다.
+            // 밉맵이 없으면 줄일 때 픽셀을 건너뛰어 가장자리가 자글자글 깨져 보여서, 이것들만 밉맵 + 트라이리니어.
+            var file = System.IO.Path.GetFileName(assetPath);
+            if (assetPath.Contains("/UI/") && (file.StartsWith("title_logo") || file.StartsWith("title_gem") ||
+                                               file.StartsWith("title_fol") || file.StartsWith("title_petal") ||
+                                               file.StartsWith("title_btn") || file.StartsWith("title_ic_") ||
+                                               file.StartsWith("title_gear") || file.StartsWith("title_crystal") ||
+                                               file.StartsWith("title_logo") || file.StartsWith("hud_") ||
+                                               file.StartsWith("nb_") || file.StartsWith("log_") ||
+                                               file.StartsWith("bot_") || file.StartsWith("ui_close") || file.StartsWith("title_flat") ||
+                                               file.StartsWith("popup_")))
+            {
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                // 로고 글자 · 잎 테두리처럼 가는 선은 압축(4x4 블록)하면 가장자리가 지저분해집니다. 몇 장뿐이라 무압축.
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+            }
+            // 인물 · 초상 · 소품 · 로봇 · 증거 · UI 는 화면에서 줄여 그려지므로 밉맵 + 트라이리니어 (2026-12-23 — 크로나 테두리 계단 현상).
+            // 인물 · 초상 · 소품 · 로봇은 굵은 선화라 압축 얼룩이 잘 보여서 무압축.
+            if (assetPath.Contains("/Portraits/") || assetPath.Contains("/Characters/") || assetPath.Contains("/Faces/") ||
+                assetPath.Contains("/Props/") || assetPath.Contains("/Bot/") || assetPath.Contains("/Evidence/") ||
+                assetPath.Contains("/UI/") || assetPath.Contains("/UI_ICON/"))
+            {
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                if (!assetPath.Contains("/Evidence/") && !assetPath.Contains("/UI"))
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+            }
             importer.userData = "sd-art";
         }
 

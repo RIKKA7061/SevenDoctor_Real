@@ -1,0 +1,144 @@
+﻿file,order,key,face,text
+doctor,1,dlg_prologue_01_1,normal,드디어… 완성이다.
+doctor,2,dlg_prologue_01_2,normal,이십 년. 아무도 믿어주지 않았던 이십 년이었어.
+doctor,3,dlg_prologue_01_3,normal,이제 이 레버만 당기면 돼.
+doctor,4,dlg_lab_machine_1,normal,내 타임머신. 동력부가 조용히 떨고 있다.
+doctor,5,dlg_lab_notes_1,normal,"실험 노트. 마지막 장에 딸의 이름으로 시작하는 문장이 적혀 있다가, 줄이 그어져 있다."
+doctor,6,dlg_lab_notes_2,sad,"…지웠구나, 내가."
+doctor,7,dlg_lab_start_1,normal,"숨을 한 번 고르고, 레버를 당겼다."
+doctor,8,dlg_lab_start_3,surprised,"뭐야—! 출력이, 왜 이렇게—"
+doctor,9,dlg_arrive_1,surprised,여긴… 어디지.
+doctor,10,dlg_arrive_2,normal,하늘은 한밤중이다. 저택 시계탑의 바늘이 3시 14분에 멈춰 있다.
+doctor,11,dlg_front_door_1,normal,"웅장한데, 어딘가 폐허 같다. 문은 잠겨 있지 않다."
+doctor,12,dlg_front_sloth_3,surprised,"…당신, 나랑 똑같이 생겼잖아."
+doctor,13,dlg_front_sloth_6,normal,감옥…?
+doctor,14,dlg_front_why_3,surprised,…일부러 망가뜨리는 사람이 있다는 거야?
+doctor,15,dlg_front_rebuild_1,normal,우린 천재잖아. 다시 만들면 되지 않아?
+doctor,16,dlg_hall_pride_first_3,surprised,너도… 나야?
+doctor,17,dlg_hall_pride_first_6,normal,도면이 손때로 반들반들하다. 아주 오래 들고 다닌 것처럼.
+doctor,18,dlg_hall_clock_1,normal,로비의 괘종시계. 바늘이 3시 14분에서 멈춰 있다.
+doctor,19,dlg_hall_clock_2,normal,창밖도 그대로다. 이 저택은 새벽 3시 14분에서 한 발짝도 나가지 못하고 있어.
+doctor,20,dlg_wrath_talk_2,normal,당신 기계도 부서졌어?
+doctor,21,dlg_wrath_clue_1,normal,찢어진 종이 조각들이 흩어져 있다. 아이 글씨다.
+doctor,22,dlg_wrath_clue_2,normal,…맞춰 보면 읽을 수 있겠어.
+doctor,23,dlg_wrath_clue_done_1,sad,"""엄마, 꼭 6시까지 와줘 — 딸이"""
+doctor,24,dlg_wrath_clue_later_1,normal,…조각이 영 안 맞네. 조금 있다가 다시 해 보자.
+doctor,25,dlg_sorrow_talk_2,normal,당신 기계도 부서졌어?
+doctor,26,dlg_sorrow_clue_1,normal,케이크 초 모형 여섯 개. 전부 끝까지 녹아 있다.
+doctor,27,dlg_arrogance_talk_2,normal,…그건 나도 마찬가지야.
+doctor,28,dlg_arrogance_clue_1,normal,작은 트로피가 유리 진열장 안에 잠겨 있다. 진열장 바닥은 체스판이고 퀸 말 몇 개가 박혀 있다.
+doctor,29,dlg_arrogance_clue_done_1,normal,…찰칵. 진열장이 열렸다. 시상식 트로피를 줄여 만든 모형. 받침에 날짜가 새겨져 있다.
+doctor,30,dlg_arrogance_clue_later_1,normal,퀸이 자꾸 서로 부딪히네. 조금 있다가 다시 해 보자.
+doctor,31,dlg_greed_talk_2,normal,타임머신 부품도?
+doctor,32,dlg_greed_vault_locked_1,normal,벽에 황동 타일 금고가 박혀 있다. 4×4 타일이 전부 어둡다.
+doctor,33,dlg_greed_vault_locked_4,normal,정원… 가 봐야겠다.
+doctor,34,dlg_greed_clue_1,normal,황동 타일 금고. 4×4… 정원 화단도 4×4였지.
+doctor,35,dlg_greed_clue_2,normal,꽃이 핀 자리를 눌러 보자.
+doctor,36,dlg_greed_clue_done_1,normal,금고 안에 포장도 리본도 그대로인 선물상자가 있다. 리본에 끼운 카드에 날짜가 적혀 있다.
+doctor,37,dlg_greed_clue_done_2,normal,이건 얼마야?
+doctor,38,dlg_greed_clue_later_1,normal,…타일이 다시 어두워졌다. 화단 그림을 다시 떠올려 보자.
+doctor,39,dlg_lust_talk_2,normal,당신 기계도?
+doctor,40,dlg_lust_clue_1,normal,멈춘 손목시계. 3시 12분을 가리키고 있다.
+doctor,41,dlg_sloth_clue_1,normal,벽에 걸린 낡은 캘린더. 6월 14일에 동그라미가 쳐져 있다.
+doctor,42,dlg_part3_2,normal,파손 기록을 전부 모아봤어. 패턴이 있어.
+doctor,43,dlg_part3_4,normal,부서진 건 항상 동력부야. 그리고 시각도 항상 같아. 새벽 3시 12분.
+doctor,44,dlg_part3_6,normal,6월 14일. 전부 같은 날짜를 가리켜.
+doctor,45,dlg_part3_9,normal,이게 우연일 리 없어. 우리 전부한테 같은 기억의 파편이 남아있다는 거잖아.
+doctor,46,dlg_part3_11,surprised,새벽 3시 14분. 그날 내가… 집에 늦게 들어간 날이야.
+doctor,47,dlg_part3_12,sad,(침묵) ……딸 생일이었어.
+doctor,48,dlg_accuse_start_1,normal,매번 기계를 부순 게 누군지… 이제 말할 수 있어.
+doctor,49,dlg_accuse_fail_1,normal,…아직이야. 조금만 더 생각해 보자.
+doctor,50,dlg_accuse_wrong_person_1,normal,…아니야. 이 사람 기계도 똑같이 부서졌어.
+doctor,51,dlg_accuse_wrong_thing_1,normal,이건 그날의 흔적이야. 누가 부쉈는지까지 말해 주진 않아.
+doctor,52,dlg_part4_1,normal,베엘라. 너는 이 집 구조를 제일 잘 안다고 했지.
+doctor,53,dlg_part4_3,normal,근데 이상해. 우리 전부 사고로 떨어졌어. 그런데 너만 처음부터 도면을 갖고 있어.
+doctor,54,dlg_part4_10,surprised,"……너, 평행세계의 내가 아니지."
+doctor,55,dlg_part5_6,sad,그날은… 상을 받은 날이었어. 20년 연구가—
+doctor,56,dlg_part5_10,sad,……미안해.
+doctor,57,dlg_part5_14,surprised,그래서 매번 타임머신을 부순 거야? 나가면 다시 그때처럼 될까 봐?
+doctor,58,dlg_part5_18,normal,"촛불, 다시 켜자."
+doctor,59,dlg_part5_20,normal,"6개 말고, 일곱 개로."
+doctor,60,dlg_part5_22,sad,늦었지만. 정말 늦었지만.
+doctor,61,dlg_end_together_1,normal,늦었지만. 정말 늦었지만.
+doctor,62,dlg_end_stay_1,sad,이 방에 있을게. 촛불 다 탈 때까지.
+doctor,63,dlg_pride_wall_1,normal,벽지 이음매로 차가운 바람이 새어 나온다.
+doctor,64,dlg_pride_wall_2,normal,"…벽 너머, 아래쪽 어딘가로 이어진 것 같다."
+doctor,65,dlg_dining_table_1,normal,긴 식탁. 아무도 앉지 않은 지 오래된 것 같다.
+doctor,66,dlg_garden_sundial_1,normal,정원 한가운데 해시계. 그림자가 한 자리에서 꼼짝도 하지 않는다.
+doctor,67,dlg_garden_flowers_1,normal,4×4로 칸을 나눈 화단. 꽃은 몇 칸에만 피어 있다.
+doctor,68,dlg_garden_flowers_2,normal,일부러 이렇게 심은 것 같아. 어디에 피었는지 기억해 두자.
+narration,1,dlg_lab_start_2,,기계가 비명을 질렀다.
+narration,2,dlg_lab_start_4,,시야가 하얗게 찢어졌다.
+narration,3,dlg_lab_start_6,,"정신을 차리자, 눈앞에 낡고 기묘한 저택이 서 있었다."
+narration,4,dlg_front_sloth_1,,"어두운 그림자 속에서, 한 사람이 천천히 걸어 나왔다."
+narration,5,dlg_hall_pride_first_1,,"로비 한가운데, 누군가 도면을 펼쳐 들고 서 있었다."
+narration,6,dlg_hall_pride_first_7,,도면을 펼치니 저택이 한눈에 들어온다. (화면 위 '지도' 버튼이나 M 키로 언제든 펼쳐 볼 수 있다)
+narration,7,dlg_part3_1,,로비에 모두를 불러 모았다.
+narration,8,dlg_to_basement_1,,베엘라를 따라 5층 끝 방으로 올라갔다.
+narration,9,dlg_to_basement_2,,"그 애가 벽을 밀자, 지하로 내려가는 좁은 계단이 드러났다."
+narration,10,dlg_end_leave_2,,(초 여섯 개가 다시 놓인다. 타임머신 가동)
+narration,11,dlg_pride_passage_1,,벽 뒤의 좁은 계단을 따라 지하로 내려간다.
+narration,12,dlg_basement_stairs_1,,좁은 계단을 올라 베엘라의 방으로 돌아간다.
+sloth,1,dlg_front_sloth_2,sleepy,드디어 왔네. 너도 사고로 여기 떨어졌지?
+sloth,2,dlg_front_sloth_4,sleepy,그래. 나는 '바르톨라'야.
+sloth,3,dlg_front_sloth_5,sleepy,여긴 평행세계의 박사들이 모인— 감옥 같은 곳이고.
+sloth,4,dlg_front_why_1,sleepy,여기 있는 박사들은 전부 타임머신을 만들다가 사고로 떨어졌어. 너처럼.
+sloth,5,dlg_front_why_2,sad,다시 만들어도 소용없어. 만들 때마다 누가 부숴.
+sloth,6,dlg_front_why_4,sleepy,들어가서 베엘라한테 도면 받아. 이 집 구조는 걔가 제일 잘 알아.
+sloth,7,dlg_front_rebuild_2,sleepy,…해봤어. 몇 번인지 세는 것도 그만뒀고.
+sloth,8,dlg_front_rebuild_3,sleepy,들어가 봐. 로비에 베엘라가 있을 거야. 도면은 걔가 갖고 있어.
+sloth,9,dlg_sloth_talk_1,sleepy,…또 왔어? 난 그냥 누워 있을래.
+sloth,10,dlg_sloth_talk_2,sleepy,궁금한 건 베엘라한테 물어. 걔가 제일 잘 알아.
+sloth,11,dlg_sloth_clue_2,sleepy,"그날짜, 나도 계속 눈이 가더라."
+pride,1,dlg_hall_pride_first_2,normal,새로 왔구나. 너도 사고로 떨어졌지?
+pride,2,dlg_hall_pride_first_4,normal,베엘라. 이 집 구조는 내가 제일 잘 알아.
+pride,3,dlg_hall_pride_first_5,normal,이거 가져가. 이 집 도면이야. 다들 층마다 자기 방에 틀어박혀 있어.
+pride,4,dlg_hall_pride_1,normal,여섯 방 다 돌아봐. 다들 뭔가 하나씩 끼고 살아.
+pride,5,dlg_part4_2,normal,응.
+pride,6,dlg_part4_6,normal,"(웃음) 다들 그 초를 보고도 몰랐으면서, 이제 와서."
+pride,7,dlg_part4_7,normal,응. 일곱 번 다 나였어. 새벽 3시 12분에. 동력부만.
+pride,8,dlg_part4_9,sad,"그날 이후로, 아무도 나갈 자격 없다고 생각했으니까."
+pride,9,dlg_part4_11,sad,이제야.
+pride,10,dlg_part5_1,sad,"그 초, 기억해?"
+pride,11,dlg_part5_3,sad,"여섯 개였어. 일곱 개가 아니라 여섯. 하나는 내가 미리 불어서 껐어. ""엄마 오면 같이 켜자""고."
+pride,12,dlg_part5_4,sad,"근데 안 왔잖아. 자정 지나고, 1시 지나고, 3시 지나고."
+pride,13,dlg_part5_5,sad,3시 14분에 현관문 여는 소리 들었어. 그게 다야. 그게 내 열 살 생일의 전부야.
+pride,14,dlg_part5_7,angry,알아. 뉴스에서 봤어. 우리 집 아니고 시상식장에서.
+pride,15,dlg_part5_8,angry,"""끝나고 바로 갈게""라고 했잖아. 초대장에 그렇게 적어놨잖아, 내가."
+pride,16,dlg_part5_9,sad,"(초대장을 꺼내 보인다) 이거, 그때 그거야. 반으로 찢어서 버렸는데, 여기 다시 있더라."
+pride,17,dlg_part5_11,angry,"사과, 그때 했어야지."
+pride,18,dlg_part5_12,normal,나 열여섯 살 때 엄마 연구실에서 설계도 훔쳤어. 그리고 평행세계에서 엄마를 일곱 명 데려왔어.
+pride,19,dlg_part5_13,normal,"여기선 상도, 인터뷰도, 시상식도 없어. 그냥… 엄마만 있어. 계속."
+pride,20,dlg_part5_15,sad,"응. 누구 하나라도 나가면, 다시 그 초 여섯 개짜리 방으로 돌아갈 것 같았어."
+pride,21,dlg_part5_17,sad,다들 같은 사람이니까. 그 밤도 다 같이 가진 거지.
+pride,22,dlg_part5_19,surprised,……지금?
+pride,23,dlg_end_together_2,normal,"……약속, 이번엔 믿어볼게."
+pride,24,dlg_end_stay_2,sad,"(작게) …생일 축하해, 나. 아니 우리."
+pride,25,dlg_end_leave_1,sad,"그럴 줄 알았어. 상 받으러 가야지, 이번에도."
+wrath,1,dlg_wrath_talk_1,angry,뭘 봐. 구경났어?
+wrath,2,dlg_wrath_talk_3,angry,동력부째로 날아갔어. 누군지 잡히기만 해 봐.
+wrath,3,dlg_wrath_clue_done_2,angry,그거 내려놔. …왜 화가 나는지 나도 몰라.
+wrath,4,dlg_part3_3,angry,말해.
+wrath,5,dlg_part4_5,angry,6월 14일. 그것도 너였지?
+sorrow,1,dlg_sorrow_talk_1,sad,"…누구세요? 아, 새로 온 박사구나."
+sorrow,2,dlg_sorrow_talk_3,sad,응. 안쪽부터 깨져 있었어. 이상하게… 그게 별로 억울하지 않았어.
+sorrow,3,dlg_sorrow_clue_2,sad,이거 볼 때마다 이상하게 눈물이 나.
+sorrow,4,dlg_part3_5,sad,"……그거 익숙한 시간이야. 나도 몰랐는데, 방금 알았어."
+sorrow,5,dlg_part5_16,sad,……그래서 우리도 다 그 밤을 조금씩 기억하고 있었던 거구나.
+arrogance,1,dlg_arrogance_talk_1,normal,인사는 됐고. 내가 누군지는 알지? 평행세계 이론의 권위자.
+arrogance,2,dlg_arrogance_talk_3,normal,그러니까 더 이상하지. 내 기계가 부서졌다는 게.
+arrogance,3,dlg_arrogance_clue_2,normal,퀸을 서로 안 부딪히게 다 세우면 열린대. 난 한 번도 못 열어 봤지만.
+arrogance,4,dlg_arrogance_clue_done_2,surprised,이거 내가 받은 거 맞지? 근데 왜 여기 있지.
+arrogance,5,dlg_part3_7,surprised,내 트로피에 새겨진 날짜야. 시상식 날.
+arrogance,6,dlg_part4_4,surprised,"……그러네. 왜 이제야 눈치챘지, 우리."
+greed,1,dlg_greed_talk_1,normal,손님이네. 필요한 거 있으면 말해. 이 집 물건은 다 내 손을 거쳐.
+greed,2,dlg_greed_talk_3,normal,그게 제일 비싸지. 만들면 부서지니까.
+greed,3,dlg_greed_vault_locked_2,normal,그건 안 팔아. 열지도 못할걸.
+greed,4,dlg_greed_vault_locked_3,normal,꽃이 피는 자리를 아는 사람만 열 수 있대. 이 집 정원 말이야.
+greed,5,dlg_greed_clue_done_3,normal,이건 안 팔아. 이유는 모르겠는데.
+greed,6,dlg_part3_8,sad,"……내가 안 파는 유일한 상자, 그것도 그날 거야."
+greed,7,dlg_part4_8,angry,왜! 나갈 수 있었잖아! 전부!
+lust,1,dlg_lust_talk_1,normal,"새 얼굴… 아니, 같은 얼굴이지. 우리 다."
+lust,2,dlg_lust_talk_3,normal,물론. 다들 서로 의심하느라 바빠. 보고 있으면 꽤 재밌어.
+lust,3,dlg_lust_clue_2,normal,다들 이 시간에 뭔가 있었던 것처럼 굴어.
+lust,4,dlg_part3_10,normal,우리가 전부 같은 사람이니까. 그날 뭔가 있었어. 다들 잊은 척하고 있을 뿐이야.
