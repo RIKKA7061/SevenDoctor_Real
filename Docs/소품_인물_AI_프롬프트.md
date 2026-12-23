@@ -9,6 +9,35 @@
 지금 레버는 회색 상자에 빨간 공이 달린 평범한 모양이라, 구리 타임머신과 어울리지 않습니다.
 연구실 그림 속 타임머신 **오른쪽 바닥**에 서는 소품입니다. 화면에서는 약 **170×300 px**로 보이고, 원본은 **세로 1024 px** 이상이면 좋습니다.
 
+**연구실 그림에 맞춘 판 (2차):** 연구실 배경은 매끈한 셀 그림이 아니라 **잉크 펜 선이 살짝 거친 손그림 + 붓으로 칠한 듯한 탁한 색**입니다. 아래 프롬프트는 그 느낌과 타임머신의 리벳·구리판·청록 크리스털을 그대로 따라가도록 맞췄습니다. 연구실 그림(`bg_lab.png`)을 **참고 이미지로 같이 올리면** 훨씬 잘 맞습니다.
+
+```
+Single game prop sprite for a 2D hand-drawn mystery adventure game.
+Match the attached basement laboratory background exactly: sketchy dark-brown ink linework with slightly uneven pen strokes,
+painterly muted colors, soft grainy shading, dim warm tungsten lamp light from the upper left, cool cyan glow accents.
+Subject: the floor-standing ignition lever of a copper steampunk time machine, front three-quarter view, eye level slightly above.
+Base: a squat cylindrical copper pedestal built from the same riveted copper plates and brass bands as the time machine,
+bolted to a small round iron floor plate with four bolts. On top, a brass collar with a curved guide slot.
+Front: a small round brass pressure gauge with a cream dial and a black needle (no numbers), and below it two tiny glass indicator lamps,
+one amber, one dark cyan. A short curved copper pipe on the side and one thick rubber cable leaving the base to the left, cut off at the image edge.
+Lever arm: a thick brass rod tilted back about 25 degrees, ending in a worn dark-wood handle with brass ferrules,
+topped by a small cut cyan crystal (same glowing cyan as the time machine's crystal, #7FE3E8) with a faint glow.
+Wear and age: green patina in the seams, scratches, a few drips of oil, a paper tag tied with string to the arm (blank, no writing).
+Tall portrait composition, about 1 : 1.8, the whole object visible with a small margin, no floor, no cast shadow, no room, no background.
+No text, no letters, no numbers, no watermark. Transparent background (or flat #FF00FF magenta background).
+```
+
+**두 장 받으면 더 좋은 것:** 레버를 당긴 장면이 있어서, 같은 레버로 **손잡이가 앞으로 당겨진 그림**도 한 장 받으면 당길 때 바꿔 끼울 수 있습니다. 첫 그림을 참고 이미지로 넣고 아래를 쓰세요.
+
+```
+The exact same lever from the attached image, identical style, size, angle and framing.
+Only change: the lever arm is pulled fully forward and down toward the viewer, the crystal and both indicator lamps glowing bright cyan,
+the gauge needle pinned in the far right, a few small blue sparks around the guide slot.
+Transparent background (or flat #FF00FF magenta background). No text.
+```
+
+<details><summary>예전 판 (셀 그림체)</summary>
+
 ```
 Game prop sprite for a 2D mystery adventure game, hand-drawn cartoon style matching a cel-shaded steampunk laboratory background:
 bold dark-brown outlines, flat shading with soft warm highlights.
@@ -24,11 +53,7 @@ Tall portrait composition, the whole object visible with a little margin, no flo
 No text, no letters, no numbers, no watermark. Transparent background (or flat #FF00FF magenta background).
 ```
 
-**두 장 받으면 더 좋은 것:** 레버를 당긴 장면이 있어서, 같은 레버로 **손잡이가 앞으로 당겨진 그림**도 한 장 받으면 당길 때 바꿔 끼울 수 있습니다. 위 프롬프트 끝에 아래 줄을 더해 주세요.
-
-```
-Same lever, same angle and size, but the lever arm pulled fully forward toward the viewer, both lamps glowing bright cyan, the gauge needle in the red.
-```
+</details>
 
 ---
 
@@ -80,3 +105,37 @@ ChatGPT에 아래 표와 **지금 그림(`Portraits/doctor.png`)을 함께** 주
 | Props | calendar · candles · clock · exit · gift · invitation · lever · marker · records · secret_stairs · token_doctor · trophy · vault · watch | 128~512 |
 
 순서는 **레버 → 크로나 → 로봇 → 다른 인물** 을 추천합니다 (첫 화면에 보이는 순서).
+
+---
+
+## 5. 앞마당 저택 배경 (`Backgrounds/bg_front.png`) ★
+
+지금 앞마당은 네모 도형으로 만든 임시 그림입니다. 연구실(`bg_lab.png`)과 같은 손그림 배경으로 바꿉니다.
+**1920×1080** (16:9). 연구실 그림을 **참고 이미지로 같이 올리면** 그림체가 맞습니다.
+
+게임 좌표에 맞춰야 하는 자리 (왼쪽 위가 0%):
+- **현관문**: 가로 **53~60%**, 세로 **56~75%** — 문을 누르는 영역입니다. 문 아래 끝이 세로 75%.
+- **바르톨라가 서는 자리**: 가로 **69~82%**, 세로 **43~81%** — 비워 두고, 발밑(세로 약 80%)은 평평한 돌길.
+- **오른쪽 위**: HUD 아이콘 4개가 놓이니 하늘만 있게. **왼쪽 위**: 방 이름 글자가 놓이니 어둡게.
+
+```
+2D background art for a hand-drawn mystery adventure game, 1920x1080, 16:9.
+Match the attached basement laboratory background exactly: sketchy dark-brown ink linework with slightly uneven pen strokes,
+painterly muted colors, soft grainy shading, the same cartoon proportions and level of detail.
+Scene: the front yard of an old, slightly crooked Victorian-gothic mansion at night, seen from the front lawn at standing eye level.
+The mansion fills the middle of the image: three stories, a tall central tower with a pointed roof and a weather vane,
+two lower side wings with steep slate roofs, crooked chimneys, dark timber and weathered stone walls with ivy climbing the corners.
+Windows: most dark, five or six glowing warm amber, one small attic window glowing faint cyan.
+Front door: a tall arched double wooden door with iron studs and a brass knocker, under a small porch roof with two thin pillars
+and a hanging oil lantern casting warm light. The door is slightly right of center: horizontally from 53% to 60% of the image width,
+its bottom edge at 75% of the image height, three short stone steps in front of it.
+A flagstone path runs from the bottom center of the image to the steps, widening into a flat stone courtyard to the right of the door
+(around 69% to 82% of the width), left empty for a character to stand.
+Foreground: a low wrought-iron fence with a half-open gate at the bottom edge, overgrown hedges, a few dead leaves, an old stone bird bath on the left.
+Sky: deep blue-violet night with a large pale full moon upper right behind thin clouds, a few bare tree branches framing the left edge.
+Lighting: cool moonlight from the upper right, warm lantern and window light pools on the path, light fog low on the ground.
+Keep the top-left corner dark and the top-right corner plain sky (UI goes there).
+No people, no characters, no animals, no text, no letters, no signs, no watermark.
+```
+
+**받으면:** 파일을 보내 주시면 1920×1080 으로 맞춰 `bg_front.png` 를 바꾸고, 문 위치가 어긋나면 핫스팟 좌표를 그림에 맞게 고칩니다.

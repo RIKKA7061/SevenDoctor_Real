@@ -25,8 +25,33 @@ namespace SevenDoctors.Room
         static readonly Color ShadowTint = new Color(0.04f, 0.05f, 0.08f, 0.94f);
         static readonly HashSet<string> WarnedImages = new HashSet<string>();
 
+        static readonly List<HotspotView> Live = new List<HotspotView>();
+
         Image _marker;          // 그림이 없을 때의 점
+        Image _picture;         // 시트 '이미지' 칸 그림
+        string _imageKey;
         float _phase;
+
+        void OnEnable()  { Live.Add(this); }
+        void OnDisable() { Live.Remove(this); }
+
+        /// <summary>
+        /// 지금 화면의 핫스팟 중 그림이 <paramref name="from"/> 인 것을 <paramref name="to"/> 로 바꿉니다.
+        /// 대사 태그 [prop:prop_lever:prop_lever_on] — 레버를 당기는 순간 당긴 그림으로 바꿔 끼웁니다.
+        /// 방을 다시 그리면 시트의 원래 그림으로 돌아갑니다.
+        /// </summary>
+        public static void SwapPicture(string from, string to)
+        {
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to)) return;
+            var sprite = Resources.Load<Sprite>($"{PropFolder}/{to}");
+            if (sprite == null) { Debug.LogWarning($"[Hotspot] 바꿀 그림 '{to}' 을 찾지 못했습니다."); return; }
+            foreach (var v in Live)
+                if (v._picture != null && v._imageKey == from)
+                {
+                    v._picture.sprite = sprite;
+                    v._imageKey = to;
+                }
+        }
 
         public static void Attach(Button button, HotspotRow h)
         {
@@ -48,6 +73,8 @@ namespace SevenDoctors.Room
                 picture.sprite = sprite;
                 picture.preserveAspect = true;
                 picture.raycastTarget = false;
+                _picture = picture;
+                _imageKey = (h.Image ?? "").Trim();
             }
             else
             {

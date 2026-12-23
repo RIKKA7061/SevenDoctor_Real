@@ -1,0 +1,21 @@
+﻿key,value,설명
+room_title.on,1,방을 옮길 때 방 이름 연출 (1 켬 / 0 끔)
+room_title.delay,0.3,방에 들어선 뒤 연출 시작까지 초 — 문 지날 때 암전이 걷히는 시간쯤
+room_title.type_delay,0.05,가운데 자리 잡은 뒤 첫 글자까지 초
+room_title.type_step,0.09,글자 사이 초 (작을수록 빨리 써짐)
+room_title.center_scale,2.0,가운데에서 글자 크기 배율
+room_title.center_hold,0.35,다 쓴 뒤 가운데 머무는 초
+room_title.fly_time,0.5,왼쪽 위 자리로 돌아가는 초
+room_title.sound,1,타자 소리 (1 켬 / 0 끔)
+intro.first_delay,0.4,새 게임 첫 연출: 검은 화면에서 첫 줄까지 초
+intro.fade_in,1.0,첫 연출: 글줄이 떠오르는 초
+intro.hold,1.7,첫 연출: 글줄이 머무는 초
+intro.fade_out,0.8,첫 연출: 글줄이 사라지는 초
+intro.gap,0.25,첫 연출: 줄 사이 빈 화면 초
+intro.reveal,2.6,첫 연출: 암전이 걷히는 초
+intro.type_delay,0.2,첫 연출: 밝아진 뒤 방 이름 쓰기까지 초
+intro.type_step,0.26,첫 연출: 방 이름 글자 사이 초
+intro.center_scale,2.4,첫 연출: 가운데 글자 크기 배율
+intro.center_hold,0.45,첫 연출: 가운데 머무는 초
+intro.fly_time,0.85,첫 연출: 왼쪽 위로 돌아가는 초
+intro.shake_px,2.6,첫 연출: 글줄 떨림 크기 (px)

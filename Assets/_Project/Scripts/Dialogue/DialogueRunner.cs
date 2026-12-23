@@ -388,6 +388,10 @@ namespace SevenDoctors.Dialogue
                                                      System.Globalization.CultureInfo.InvariantCulture, out var secs) && secs > 0f ? secs : 3.4f);
                         break;
 
+                    case "prop":    // [prop:지금그림:바꿀그림] 방 안 핫스팟 그림 바꿔 끼우기 (레버 당김 등)
+                        SevenDoctors.Room.HotspotView.SwapPicture(tag.Value, tag.Value2);
+                        break;
+
                     case "shake":
                         yield return Game.UI.Shake();
                         break;

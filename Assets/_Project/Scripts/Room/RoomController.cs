@@ -66,6 +66,7 @@ namespace SevenDoctors.Room
                 return;
             }
 
+            bool changed = CurrentRoomId != roomId;
             CurrentRoomId = roomId;
 
             // 같은 곡이면 AudioManager 가 알아서 넘깁니다 — 방을 옮길 때마다 끊기지 않습니다.
@@ -78,6 +79,8 @@ namespace SevenDoctors.Room
             _lights.Show(roomId);
 
             Game.UI.SetRoomLabel(room.DisplayName);
+            // 다른 방으로 옮겼으면 방 이름이 가운데에 크게 써졌다가 왼쪽 위로 (Tuning.csv room_title.*)
+            if (changed) SevenDoctors.UI.RoomTitleFx.Play(room.DisplayName);
             RebuildHotspots();
 
             if (!keepState)

@@ -22,19 +22,20 @@ namespace SevenDoctors.UI
     {
         static readonly string[] Lines = { "intro.line1", "intro.line2", "intro.line3" };
 
-        const float FirstDelay = 0.4f;    // 검은 화면에서 첫 줄이 뜨기 전 숨 고르기
-        const float FadeIn     = 1.0f;
-        const float Hold       = 1.7f;    // 글씨가 다 보인 뒤 머무는 시간
-        const float FadeOut    = 0.8f;
-        const float Gap        = 0.25f;    // 줄 사이 빈 검은 화면
-        const float Reveal     = 2.6f;    // 암전이 걷히는 시간 (2026-12-23: 5.2 → 2.6 — 연구실까지 너무 오래 걸려서 전체를 줄임)
-        const float TypeDelay  = 0.2f;    // 다 밝아진 뒤 방 이름을 쓰기 시작할 때까지
-        const float TypeStep   = 0.26f;   // 글자 사이 (천천히)
-        const float ShakePx    = 2.6f;    // 글씨 떨림 크기
+        // 숫자는 Resources/Data/Tuning.csv 의 intro.* 줄에서 고칩니다. 오른쪽 값은 표에 없을 때의 기본값.
+        static float FirstDelay  => Data.Tuning.Get("intro.first_delay", 0.4f);   // 검은 화면에서 첫 줄이 뜨기 전 숨 고르기
+        static float FadeIn      => Data.Tuning.Get("intro.fade_in", 1.0f);
+        static float Hold        => Data.Tuning.Get("intro.hold", 1.7f);          // 글씨가 다 보인 뒤 머무는 시간
+        static float FadeOut     => Data.Tuning.Get("intro.fade_out", 0.8f);
+        static float Gap         => Data.Tuning.Get("intro.gap", 0.25f);          // 줄 사이 빈 검은 화면
+        static float Reveal      => Mathf.Max(0.01f, Data.Tuning.Get("intro.reveal", 2.6f));   // 암전이 걷히는 시간
+        static float TypeDelay   => Data.Tuning.Get("intro.type_delay", 0.2f);    // 다 밝아진 뒤 방 이름을 쓰기 시작할 때까지
+        static float TypeStep    => Data.Tuning.Get("intro.type_step", 0.26f);    // 글자 사이 (천천히)
+        static float ShakePx     => Data.Tuning.Get("intro.shake_px", 2.6f);      // 글씨 떨림 크기
         static readonly Vector2 CenterAt = new Vector2(0f, 60f);   // 방 이름을 처음 쓰는 자리 (화면 가운데 살짝 위)
-        const float CenterScale = 2.4f;   // 가운데에서의 크기 배율
-        const float CenterHold  = 0.45f;   // 다 쓴 뒤 가운데 머무는 시간
-        const float FlyTime     = 0.85f;   // 원래 자리로 돌아가며 작아지는 시간
+        static float CenterScale => Mathf.Max(1f, Data.Tuning.Get("intro.center_scale", 2.4f));   // 가운데에서의 크기 배율
+        static float CenterHold  => Data.Tuning.Get("intro.center_hold", 0.45f);  // 다 쓴 뒤 가운데 머무는 시간
+        static float FlyTime     => Mathf.Max(0.01f, Data.Tuning.Get("intro.fly_time", 0.85f));   // 원래 자리로 돌아가며 작아지는 시간
         public const string SfxType = "ui_type";
 
         Image _black;
@@ -48,6 +49,7 @@ namespace SevenDoctors.UI
         /// <summary>화면 맨 위에 검은 막을 바로 깔고(첫 프레임부터 방이 비치지 않게) 연출을 시작합니다.</summary>
         public static IntroSequence Play(RectTransform screen, Action done)
         {
+            RoomTitleFx.Cancel();   // 첫 방 입장 때 걸린 짧은 방 이름 연출은 접고, 이 긴 연출이 방 이름을 씁니다
             var root = UIFactory.Rect("Intro", screen);
             UIFactory.Anchor(root, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             root.SetAsLastSibling();
@@ -100,7 +102,7 @@ namespace SevenDoctors.UI
         }
 
         /// <summary>글자를 같은 화면 자리 · 같은 모양으로 다른 부모 아래에 복제 (위치는 네 모서리로 맞춤).</summary>
-        static Text CloneLabel(Text src, RectTransform parent)
+        internal static Text CloneLabel(Text src, RectTransform parent)
         {
             var t = UIFactory.Label("RoomName", parent, "", src.fontSize, src.alignment, src.color);
             t.font = src.font;

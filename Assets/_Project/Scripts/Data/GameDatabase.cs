@@ -74,6 +74,13 @@ namespace SevenDoctors.Data
                 Core.Loc.RegisterUiString(key, CsvParser.Str(r, "ko"), CsvParser.Str(r, "en"));
             });
 
+            // 연출 속도 같은 조절용 숫자 (없어도 됨 — 코드 기본값)
+            Tuning.Clear();
+            var tuning = Resources.Load<TextAsset>($"{ResourceFolder}/Tuning");
+            if (tuning != null)
+                foreach (var r in CsvParser.Parse(tuning.text))
+                    Tuning.Register(CsvParser.Str(r, "key"), CsvParser.Str(r, "value"));
+
             BuildIndices();
         }
 

@@ -12,8 +12,13 @@ dt_front_house,room_front,0.2200,0.2500,0.6400,0.4700,chr_doctor,불 켜진 창�
 dt_front_fence,room_front,0.0000,0.7200,1.0000,0.2800,chr_doctor,"녹슨 철책. 넘어갈 수는 있겠지만, 어디로?","A rusty iron fence. I could climb it, but to where?",,
 dt_lobby_wall,room_lobby,0.0000,0.0000,1.0000,0.6000,chr_doctor,장밋빛 회벽. 샹들리에 불빛이 따뜻하게 번진다.,"Rose-tinted plaster walls, warm under the chandelier light.",,
 dt_lobby_floor,room_lobby,0.0000,0.8000,1.0000,0.2000,chr_doctor,반들반들한 체크무늬 대리석 바닥. 누군가 매일 닦는 모양이다.,A polished checkered marble floor. Someone must wipe it every day.,,
-dt_lobby_portraits_l,room_lobby,0.0100,0.0800,0.1800,0.3900,chr_doctor,"초상화 속 여자들. 머리색은 다 다른데, 얼굴은… 전부 나다.","The women in the portraits. Every one has different hair, but the face... is mine.",,
-dt_lobby_portraits_r,room_lobby,0.8100,0.0800,0.1800,0.3900,chr_doctor,"초상화 속 여자들. 머리색은 다 다른데, 얼굴은… 전부 나다.","The women in the portraits. Every one has different hair, but the face... is mine.",,
+dt_lobby_portrait_1,room_lobby,0.0130,0.0790,0.0910,0.3840,chr_doctor,머리를 틀어 올린 여자의 옆얼굴. 콧날이… 거울 속 내 것과 똑같다.,"A woman in profile, hair pinned up. That nose... is the one I see in the mirror.",,액자 하나씩
+dt_lobby_portrait_2,room_lobby,0.1300,0.2430,0.0560,0.2250,chr_doctor,파란 드레스의 금발 여자. 눈가가 젖은 것처럼 그려져 있다. 일부러 그런 걸까.,A blonde woman in a blue dress. Her eyes are painted as if wet. On purpose?,,액자 하나씩
+dt_lobby_portrait_3,room_lobby,0.2800,0.1930,0.0840,0.1910,chr_doctor,붉은 드레스에 장미 한 송이. 입술을 꽉 다문 얼굴이 어쩐지 화가 나 보인다.,A red dress and a single rose. Her tight-lipped face looks somehow angry.,,액자 하나씩
+dt_lobby_portrait_4,room_lobby,0.4480,0.1810,0.1040,0.2130,chr_doctor,"계단 위 한가운데, 가장 좋은 자리의 초상화. 이것만 먼지 한 톨 없다.","The portrait above the stairs, in the place of honor. Only this one has not a speck of dust.",,액자 하나씩
+dt_lobby_portrait_5,room_lobby,0.6350,0.1930,0.0840,0.1910,chr_doctor,초록 드레스의 여자. 이 액자 금박만 유난히 번쩍인다. 누가 자주 닦나 보다.,A woman in a green dress. The gilt on this frame alone shines bright. Someone polishes it often.,,액자 하나씩
+dt_lobby_portrait_6,room_lobby,0.8140,0.2360,0.0580,0.2320,chr_doctor,붉은 머리의 여자. 그림 아래 서명이 긁혀서 지워져 있다.,A red-haired woman. The signature beneath has been scratched away.,,액자 하나씩
+dt_lobby_portrait_7,room_lobby,0.8930,0.0830,0.0930,0.3800,chr_doctor,"머리에 흰 백합을 꽂은 여자. 일곱 장 모두 머리색은 다른데, 얼굴은… 전부 나다.","A woman with a white lily in her hair. All seven have different hair, but the face... is mine, every time.",,액자 하나씩
 dt_lobby_corridor,room_lobby,0.4300,0.5000,0.1400,0.2400,chr_doctor,아치 안쪽의 유리문. 문 너머도 깜깜하다.,"A glass door beyond the arch. It is dark on the other side, too.",,
 dt_lobby_stairs,room_lobby,0.1500,0.3800,0.2000,0.4200,chr_doctor,양쪽으로 휘어 올라가는 계단. 2층 복도로 이어진다.,"A staircase curving up on both sides, to the second-floor corridor.",,
 dt_lobby_chandelier,room_lobby,0.3800,0.0000,0.2400,0.1800,chr_doctor,샹들리에. 촛불 하나 흔들리지 않는다.,The chandelier. Not a single flame flickers.,,
